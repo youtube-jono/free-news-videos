@@ -1,0 +1,21 @@
+{
+  "assets/avatar.jpg": "a300f59c31d2ea16195a2ff9a9af50b29c6aecc05d505d69f2a2132a53b99032",
+  "compositions/assets/fonts/BarlowCondensed-Bold.woff2": "75b7b8e878ea0c33be73e888d0d192df09da34af0cf428b69f8c208e0c27e688",
+  "compositions/assets/fonts/BarlowCondensed-ExtraBold.woff2": "2e5732c61470a890aee05ee399f6720664835efab8749dfc87d487e7882ffc44",
+  "compositions/components/caption-highlight.html": "95e9b174d7f72af405e7d78d3ea7315e400d73dcede708b7743453d2660fc5c6",
+  "compositions/components/caption-pill-karaoke.html": "cdbbc72af7fbac440c0bf5750cf9e3d4ded20f26588b00ac79399342ca60b3e3",
+  "compositions/components/chart-story.html": "d65180b77637521ea98676c9af1d59395f1e70ce0d0d5e1f604d02bee2821310",
+  "compositions/components/count-up.html": "6b34b9873a243fedb060d23f4eb5cef1b61a5b169ec1ae064030b70b48beea66",
+  "compositions/components/headline-slam.html": "b16ac28b01bf7f352d6a3f267838253de85794cd9bedd8065b48d7675e9295cd",
+  "compositions/components/logo-sting.html": "d120e9f7f8e76fc609d3413b94459f64e2112bc2504a8cb71fcfca72e32a99da",
+  "compositions/components/marker-highlight.html": "bedd128ffab3808b4624f9aa5bcd0e80c9022726fdad59191301259adb0512dc",
+  "compositions/components/testimonial-card.html": "7edb7eaa573f8331a3f5c76c689d47989ccccbfb6027b7ac072de22df52f0510",
+  "compositions/components/ui-focus-zoom.html": "137fca93541c222f37026c8636111a1fe0d79e459546f25050d04c35638d9981",
+  "compositions/components/whip-pan-cut.html": "2e21c04b6b72c4c4087b9e926da4f83b95940e798b9e5ad26e4845c41e6df7b7",
+  "compositions/components/yt-feather-highlight.html": "86be68363f9fc91a37cdf34736593acf5890e71a327a80de585671a7b9168d96",
+  "compositions/data-chart.html": "de7c99255100819cc38ed0207a74cfa8736cf31e0dea941e3380430777ae6a5c",
+  "compositions/lower-third-bild.html": "a0c9896a02108966e7f2ca587af6631ea776bbc53a620bc498ddad1ba08cd772",
+  "compositions/mk-progress-stat.html": "c96ce0d1f7a149067af874e8fca841b4a15ba49a3d832c99f65aa89a16b594b0",
+  "compositions/news-ticker.html": "21dd659b9eade50eef65351164ef9304fc157b90d51d553cc521a7c61d9b9e0e",
+  "compositions/yt-lower-third.html": "30e138339ce3fdf23674a5b273d2481540a0445e2eec973689aff6856a1c2b09"
+}

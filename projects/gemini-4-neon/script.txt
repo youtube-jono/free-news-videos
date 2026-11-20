@@ -1,0 +1,8 @@
+Google just dropped Gemini 4 Neon. And it's cheaper than you think.
+Google says Neon brings frontier level intelligence, at a fraction of the cost.
+It costs three dollars per million input tokens.
+Google says it's thirty two percent cheaper per task than Gemini 4 Carbon.
+It reads one million tokens at once. Spreadsheets, PDFs and video, in one go.
+And Google says it has its lowest fabrication rate yet.
+It's live today, in the Gemini API, AI Studio and Antigravity.
+So if you pay for AI by the token, your bill just got smaller.

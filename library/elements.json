@@ -1,0 +1,145 @@
+{
+ "headline-slam": {
+  "file": "compositions/components/headline-slam.html",
+  "duration": 3.5,
+  "label": "Breaking headline",
+  "use": "Opens the video. The one-line hook slams in.",
+  "vars": {
+   "text": "Gemini 4 Neon is here",
+   "accent_word_index": 2,
+   "accent": "blue"
+  }
+ },
+ "news-ticker": {
+  "file": "compositions/news-ticker.html",
+  "duration": 7,
+  "label": "News ticker",
+  "use": "Live-desk bar with the headline and a scrolling crawl of the key facts.",
+  "bg_image": "assets/neon-blog.png"
+ },
+ "lower-third": {
+  "file": "compositions/lower-third-bild.html",
+  "duration": 5,
+  "label": "News lower third",
+  "use": "Names the source or the company on screen.",
+  "bg_image": "assets/neon-blog.png",
+  "vars": {
+   "TXT_MAIN_1_Line": "GOOGLE DEEPMIND",
+   "TXT_SUB": "Announced Nov 18, 2026"
+  }
+ },
+ "caption-highlight": {
+  "file": "compositions/components/caption-highlight.html",
+  "duration": 6,
+  "label": "Highlight captions",
+  "use": "TikTok-style captions, the spoken word gets a colour block.",
+  "bg_image": "assets/neon-blog.png"
+ },
+ "caption-karaoke": {
+  "file": "compositions/components/caption-pill-karaoke.html",
+  "duration": 6,
+  "label": "Karaoke pill captions",
+  "use": "Softer caption style for 16:9, words light up as they are said.",
+  "bg_image": "assets/neon-blog.png"
+ },
+ "stat-card": {
+  "file": "compositions/mk-progress-stat.html",
+  "duration": 5,
+  "label": "Stat card",
+  "use": "One big number with a bar. Use on every key number.",
+  "bg": "#f8f9fb"
+ },
+ "count-up": {
+  "file": "compositions/components/count-up.html",
+  "duration": 3,
+  "label": "Price counter",
+  "use": "A number counts up to its value.",
+  "vars": {
+   "start": 0,
+   "end": 3,
+   "prefix": "$",
+   "suffix": " / 1M tokens",
+   "accent": "blue"
+  }
+ },
+ "chart": {
+  "file": "compositions/components/chart-story.html",
+  "duration": 5,
+  "label": "Bar chart",
+  "use": "Compares two to five numbers, the winner is highlighted.",
+  "vars": {
+   "type": "bars",
+   "data": "100, 68",
+   "labels": "Carbon, Neon",
+   "emphasize": "1",
+   "unit": "",
+   "accent": "blue"
+  }
+ },
+ "screen-zoom": {
+  "file": "compositions/components/ui-focus-zoom.html",
+  "duration": 4.5,
+  "label": "Screenshot zoom",
+  "use": "Shows the real announcement page, then pushes in on the key line.",
+  "vars": {
+   "anchor_x": 48,
+   "anchor_y": 22,
+   "zoom": 1.8,
+   "zoom_at": 1.2,
+   "accent": "blue"
+  },
+  "slot": "<template data-slot=\"ui-focus-zoom-screen\"><img src=\"assets/neon-blog.png\" /></template>"
+ },
+ "marker": {
+  "file": "compositions/components/marker-highlight.html",
+  "duration": 3.5,
+  "label": "Marker highlight",
+  "use": "A sentence with one hand-drawn highlighted word. Use for the claim.",
+  "vars": {
+   "text": "Its lowest fabrication rate yet",
+   "emphasis_word": "lowest",
+   "style": "highlight",
+   "accent": "blue"
+  },
+  "bg": "#f8f9fb"
+ },
+ "quote": {
+  "file": "compositions/components/testimonial-card.html",
+  "duration": 4,
+  "label": "Quote card",
+  "use": "Puts a real quote from the source on screen.",
+  "vars": {
+   "quote": "Frontier-level intelligence with fast end-to-end task completion.",
+   "author": "Koray Kavukcuoglu",
+   "handle": "Google DeepMind",
+   "rating": 5
+  }
+ },
+ "logo-sting": {
+  "file": "compositions/components/logo-sting.html",
+  "duration": 2.2,
+  "label": "Logo sting",
+  "use": "Channel or company wordmark slams in. Intro or outro.",
+  "vars": {
+   "wordmark": "GEMINI 4 NEON",
+   "accent": "blue"
+  }
+ },
+ "whip-pan": {
+  "file": "compositions/components/whip-pan-cut.html",
+  "duration": 1.2,
+  "label": "Whip pan",
+  "use": "Fast transition between two scenes.",
+  "vars": {
+   "direction": "left",
+   "accent": "blue"
+  }
+ },
+ "subscribe": {
+  "file": "compositions/yt-lower-third.html",
+  "duration": 4.5,
+  "label": "Subscribe lower third",
+  "use": "Subscribe prompt with avatar and channel name.",
+  "bg_image": "assets/neon-blog.png"
+ }
+}

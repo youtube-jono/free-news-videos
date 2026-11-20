@@ -1,0 +1,548 @@
+[
+  {
+    "text": "Google",
+    "start": 0.06,
+    "end": 0.56,
+    "id": "w0"
+  },
+  {
+    "text": "just",
+    "start": 0.66,
+    "end": 0.87,
+    "id": "w1"
+  },
+  {
+    "text": "dropped",
+    "start": 1.04,
+    "end": 1.62,
+    "id": "w2"
+  },
+  {
+    "text": "Gemini",
+    "start": 1.76,
+    "end": 2.26,
+    "id": "w3"
+  },
+  {
+    "text": "4",
+    "start": 2.26,
+    "end": 2.41,
+    "id": "w4"
+  },
+  {
+    "text": "Neon,",
+    "start": 2.96,
+    "end": 3.04,
+    "id": "w5"
+  },
+  {
+    "text": "and",
+    "start": 3.04,
+    "end": 3.17,
+    "id": "w6"
+  },
+  {
+    "text": "it's",
+    "start": 3.17,
+    "end": 3.34,
+    "id": "w7"
+  },
+  {
+    "text": "cheaper",
+    "start": 3.34,
+    "end": 3.67,
+    "id": "w8"
+  },
+  {
+    "text": "than",
+    "start": 3.68,
+    "end": 3.94,
+    "id": "w9"
+  },
+  {
+    "text": "you",
+    "start": 4.07,
+    "end": 4.21,
+    "id": "w10"
+  },
+  {
+    "text": "think.",
+    "start": 4.88,
+    "end": 4.92,
+    "id": "w11"
+  },
+  {
+    "text": "Google",
+    "start": 4.99,
+    "end": 5.38,
+    "id": "w12"
+  },
+  {
+    "text": "says",
+    "start": 5.38,
+    "end": 5.69,
+    "id": "w13"
+  },
+  {
+    "text": "Neon",
+    "start": 5.69,
+    "end": 5.98,
+    "id": "w14"
+  },
+  {
+    "text": "brings",
+    "start": 6,
+    "end": 6.46,
+    "id": "w15"
+  },
+  {
+    "text": "frontier-level",
+    "start": 6.46,
+    "end": 7.33,
+    "id": "w16"
+  },
+  {
+    "text": "intelligence",
+    "start": 7.89,
+    "end": 8.52,
+    "id": "w17"
+  },
+  {
+    "text": "at",
+    "start": 8.52,
+    "end": 8.68,
+    "id": "w18"
+  },
+  {
+    "text": "a",
+    "start": 8.68,
+    "end": 8.76,
+    "id": "w19"
+  },
+  {
+    "text": "fraction",
+    "start": 8.76,
+    "end": 9.13,
+    "id": "w20"
+  },
+  {
+    "text": "of",
+    "start": 9.41,
+    "end": 9.59,
+    "id": "w21"
+  },
+  {
+    "text": "the",
+    "start": 9.59,
+    "end": 9.9,
+    "id": "w22"
+  },
+  {
+    "text": "cost.",
+    "start": 9.9,
+    "end": 10.45,
+    "id": "w23"
+  },
+  {
+    "text": "It",
+    "start": 10.53,
+    "end": 10.65,
+    "id": "w24"
+  },
+  {
+    "text": "costs",
+    "start": 10.7,
+    "end": 11.17,
+    "id": "w25"
+  },
+  {
+    "text": "$3",
+    "start": 11.17,
+    "end": 11.57,
+    "id": "w26"
+  },
+  {
+    "text": "per",
+    "start": 11.57,
+    "end": 11.88,
+    "id": "w27"
+  },
+  {
+    "text": "million",
+    "start": 11.88,
+    "end": 12.6,
+    "id": "w28"
+  },
+  {
+    "text": "input",
+    "start": 12.6,
+    "end": 12.85,
+    "id": "w29"
+  },
+  {
+    "text": "tokens.",
+    "start": 13.43,
+    "end": 14.08,
+    "id": "w30"
+  },
+  {
+    "text": "Google",
+    "start": 14.14,
+    "end": 14.64,
+    "id": "w31"
+  },
+  {
+    "text": "says",
+    "start": 14.74,
+    "end": 14.95,
+    "id": "w32"
+  },
+  {
+    "text": "it's",
+    "start": 15.12,
+    "end": 15.41,
+    "id": "w33"
+  },
+  {
+    "text": "32%",
+    "start": 15.41,
+    "end": 16.07,
+    "id": "w34"
+  },
+  {
+    "text": "cheaper",
+    "start": 16.07,
+    "end": 16.44,
+    "id": "w35"
+  },
+  {
+    "text": "per",
+    "start": 16.44,
+    "end": 17.06,
+    "id": "w36"
+  },
+  {
+    "text": "task",
+    "start": 17.06,
+    "end": 17.4,
+    "id": "w37"
+  },
+  {
+    "text": "than",
+    "start": 17.4,
+    "end": 17.78,
+    "id": "w38"
+  },
+  {
+    "text": "Gemini",
+    "start": 17.78,
+    "end": 18.28,
+    "id": "w39"
+  },
+  {
+    "text": "4",
+    "start": 18.28,
+    "end": 19.02,
+    "id": "w40"
+  },
+  {
+    "text": "Carbon.",
+    "start": 19.02,
+    "end": 19.56,
+    "id": "w41"
+  },
+  {
+    "text": "It",
+    "start": 19.63,
+    "end": 19.74,
+    "id": "w42"
+  },
+  {
+    "text": "reads",
+    "start": 19.74,
+    "end": 20.12,
+    "id": "w43"
+  },
+  {
+    "text": "1",
+    "start": 20.22,
+    "end": 20.43,
+    "id": "w44"
+  },
+  {
+    "text": "million",
+    "start": 20.64,
+    "end": 21.11,
+    "id": "w45"
+  },
+  {
+    "text": "tokens",
+    "start": 21.11,
+    "end": 21.66,
+    "id": "w46"
+  },
+  {
+    "text": "at",
+    "start": 21.66,
+    "end": 21.84,
+    "id": "w47"
+  },
+  {
+    "text": "once,",
+    "start": 21.84,
+    "end": 22.39,
+    "id": "w48"
+  },
+  {
+    "text": "spreadsheets,",
+    "start": 22.53,
+    "end": 23.67,
+    "id": "w49"
+  },
+  {
+    "text": "PDFs,",
+    "start": 23.67,
+    "end": 24.2,
+    "id": "w50"
+  },
+  {
+    "text": "and",
+    "start": 24.2,
+    "end": 24.54,
+    "id": "w51"
+  },
+  {
+    "text": "video",
+    "start": 24.54,
+    "end": 24.93,
+    "id": "w52"
+  },
+  {
+    "text": "in",
+    "start": 24.95,
+    "end": 25.12,
+    "id": "w53"
+  },
+  {
+    "text": "one",
+    "start": 25.12,
+    "end": 25.39,
+    "id": "w54"
+  },
+  {
+    "text": "go.",
+    "start": 25.39,
+    "end": 25.96,
+    "id": "w55"
+  },
+  {
+    "text": "And",
+    "start": 26.03,
+    "end": 26.15,
+    "id": "w56"
+  },
+  {
+    "text": "Google",
+    "start": 26.19,
+    "end": 26.52,
+    "id": "w57"
+  },
+  {
+    "text": "says",
+    "start": 26.62,
+    "end": 26.83,
+    "id": "w58"
+  },
+  {
+    "text": "it",
+    "start": 27,
+    "end": 27.05,
+    "id": "w59"
+  },
+  {
+    "text": "has",
+    "start": 27.05,
+    "end": 27.27,
+    "id": "w60"
+  },
+  {
+    "text": "its",
+    "start": 27.27,
+    "end": 27.49,
+    "id": "w61"
+  },
+  {
+    "text": "lowest",
+    "start": 27.49,
+    "end": 27.93,
+    "id": "w62"
+  },
+  {
+    "text": "fabrication",
+    "start": 27.93,
+    "end": 28.32,
+    "id": "w63"
+  },
+  {
+    "text": "rate",
+    "start": 28.93,
+    "end": 29.03,
+    "id": "w64"
+  },
+  {
+    "text": "yet.",
+    "start": 29.03,
+    "end": 29.54,
+    "id": "w65"
+  },
+  {
+    "text": "It's",
+    "start": 29.61,
+    "end": 29.87,
+    "id": "w66"
+  },
+  {
+    "text": "live",
+    "start": 29.94,
+    "end": 30.34,
+    "id": "w67"
+  },
+  {
+    "text": "today",
+    "start": 30.34,
+    "end": 30.84,
+    "id": "w68"
+  },
+  {
+    "text": "in",
+    "start": 30.84,
+    "end": 31.04,
+    "id": "w69"
+  },
+  {
+    "text": "the",
+    "start": 31.04,
+    "end": 31.34,
+    "id": "w70"
+  },
+  {
+    "text": "Gemini",
+    "start": 31.34,
+    "end": 31.9,
+    "id": "w71"
+  },
+  {
+    "text": "API,",
+    "start": 31.9,
+    "end": 32.45,
+    "id": "w72"
+  },
+  {
+    "text": "AI",
+    "start": 32.51,
+    "end": 32.65,
+    "id": "w73"
+  },
+  {
+    "text": "Studio,",
+    "start": 32.65,
+    "end": 33.46,
+    "id": "w74"
+  },
+  {
+    "text": "and",
+    "start": 33.46,
+    "end": 33.74,
+    "id": "w75"
+  },
+  {
+    "text": "Antigravity.",
+    "start": 33.76,
+    "end": 35.24,
+    "id": "w76"
+  },
+  {
+    "text": "So",
+    "start": 35.31,
+    "end": 35.4,
+    "id": "w77"
+  },
+  {
+    "text": "if",
+    "start": 35.4,
+    "end": 35.56,
+    "id": "w78"
+  },
+  {
+    "text": "you",
+    "start": 35.56,
+    "end": 35.8,
+    "id": "w79"
+  },
+  {
+    "text": "pay",
+    "start": 35.8,
+    "end": 36.04,
+    "id": "w80"
+  },
+  {
+    "text": "for",
+    "start": 36.04,
+    "end": 36.11,
+    "id": "w81"
+  },
+  {
+    "text": "AI",
+    "start": 36.28,
+    "end": 36.44,
+    "id": "w82"
+  },
+  {
+    "text": "by",
+    "start": 36.44,
+    "end": 36.6,
+    "id": "w83"
+  },
+  {
+    "text": "the",
+    "start": 36.6,
+    "end": 36.84,
+    "id": "w84"
+  },
+  {
+    "text": "token,",
+    "start": 36.84,
+    "end": 37.4,
+    "id": "w85"
+  },
+  {
+    "text": "your",
+    "start": 37.4,
+    "end": 37.6,
+    "id": "w86"
+  },
+  {
+    "text": "bill",
+    "start": 37.6,
+    "end": 38.03,
+    "id": "w87"
+  },
+  {
+    "text": "just",
+    "start": 38.21,
+    "end": 38.36,
+    "id": "w88"
+  },
+  {
+    "text": "got",
+    "start": 38.36,
+    "end": 38.6,
+    "id": "w89"
+  },
+  {
+    "text": "smaller.",
+    "start": 38.6,
+    "end": 39.45,
+    "id": "w90"
+  }
+]
