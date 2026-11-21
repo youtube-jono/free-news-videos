@@ -1,24 +1,24 @@
-# Free News Videos
+# Free Video Editing with Claude Code
 
-Turn any news story into a finished, edited video for $0, with Claude Code and HyperFrames
-(open source, renders HTML to MP4 on this computer).
+Turn a raw talking-head take into a finished, edited, posted short for $0, with Claude Code and HyperFrames
+(open source, renders HTML to MP4 locally). Read `context/channel.md` for the person's name, colours and voice.
 
-Read `context/channel.md` before any command. Every colour, font, name and voice comes from there.
+## The five steps (plain prompts, in order)
+| # | Prompt | Output |
+|---|---|---|
+| 1 | Install HyperFrames and turn my short into a video with captions | `outputs/1-before.html`, `outputs/media/before-9x16.mp4` (`projects/before/build.py`) |
+| 2 | Download every motion graphic from prompt-motion.com into a library I can star and remove | `outputs/2-library.html` via `python3 code/serve.py`; stars in `library/prompt-motion/state.json` |
+| 3 | Cut this raw recording: trim the start and end and remove the dead air | `outputs/3-cut.html`, `projects/raw-cut/cut.mp4` (`code/cut_raw.py`) |
+| 4 | Edit my short with the motion graphics I starred | `outputs/4-after.html`, `outputs/media/after-9x16.mp4` |
+| 5 | Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Blotato | `outputs/5-post.html` (captions per platform) |
+| opt | AI avatar reads the same script (HeyGen, paid) | `.claude/skills/avatar/` - only after the person says yes to the cost |
 
-## The path
-`/setup` -> `/library` -> `/edit <news url or video>` -> optional `/avatar`
-
-Each command writes one output the next one reads:
-| Command | Output |
-|---|---|
-| `/setup` | `outputs/1-setup.html` (install checks + first test render) |
-| `/library` | `outputs/2-library.html` (every element playing) + `library/` project |
-| `/edit` | `outputs/3-edit.html` + `outputs/news-16x9.mp4` + `outputs/news-9x16.mp4` |
-| `/avatar` | `outputs/news-avatar-9x16.mp4` (paid: HeyGen credits) |
+`outputs/0-start-here.html` lists every step. `python3 code/pages.py` rebuilds pages 0, 1, 4 and 5.
 
 ## Rules
-- Free by default. No paid key, no cloud render, no HeyGen unless the person runs `/avatar` and says yes to the cost.
-- Never a visible browser. Screenshots of a news page are taken with a headless Playwright script.
-- Every fact in a script traces to a sentence in the primary source (`projects/<slug>/facts.md`).
-- Run `npx hyperframes add` with `--no-clipboard`: without it the CLI overwrites the person's clipboard.
-- Each command reads its playbook in `references/<command>/playbook.md`.
+- Free by default. No paid key, no cloud render, no HeyGen unless the person says yes to the cost.
+- Never a visible browser. Check pages with a headless Playwright script only.
+- Every output page is glanceable: what the step did and why in two lines, the result, one dropdown. Videos must play.
+- Step 4 uses only the library items the person starred. Step 5 never posts without their go.
+- Run `npx hyperframes add` with `--no-clipboard`: without it the CLI overwrites the clipboard.
+- Read the playbooks in `references/` (setup, library, edit) before the matching step.

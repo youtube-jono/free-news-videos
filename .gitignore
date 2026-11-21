@@ -7,3 +7,9 @@ node_modules/
 *.wav
 *.mov
 .DS_Store
+logs/
+*.log
+.cache/
+*.webm
+*.mkv
+library/prompt-motion/state.tmp

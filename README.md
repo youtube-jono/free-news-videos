@@ -1,28 +1,27 @@
-# Free News Videos
+# Free Video Editing with Claude Code
 
-Turn any news story into a finished, edited video for $0. Claude Code writes the video as HTML,
-HyperFrames (open source, by HeyGen) renders it to MP4 on your own computer.
+Turn a raw talking-head take into a finished, edited, posted short for $0. Claude Code writes the
+video as HTML and HyperFrames (open source, by HeyGen) renders it to MP4 on your own computer.
 
 ## What you need
 - Claude Code
-- Node.js 22+ and FFmpeg
-- That's it. No API keys, no subscription.
+- Node.js 22+ and FFmpeg (`brew install node ffmpeg`)
+- No API keys. The AI avatar (HeyGen) is the only paid, optional step.
 
 ## Use it
-Open this folder in Claude Code and type, in order:
+Open this folder in Claude Code and type these five prompts, in order:
 
-1. `/setup` - installs HyperFrames and renders a test video.
-2. `/library` - builds your library of news graphics (captions, lower thirds, tickers, stat cards, charts).
-3. `/edit <news link>` - writes the script from the real source, makes a free AI voice, edits the
-   video with your library and renders a 16:9 and a 9:16 version.
-4. `/avatar` (optional, paid) - adds an AI presenter.
+1. `Install HyperFrames and turn my short into a video with captions` - the plain "before".
+2. `Download every motion graphic from prompt-motion.com into a library I can star and remove` - then run `python3 code/serve.py` and star your favourites.
+3. `Cut this raw recording: trim the start and end and remove the dead air` - Claude edits from the sound wave.
+4. `Edit my short with the motion graphics I starred` - the "after".
+5. `Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Blotato` - nothing posts without your go.
 
-Fill in `context/channel.md` first so everything uses your name, colours and voice.
+Open `outputs/0-start-here.html` to see every step and what it made.
 
 ## What's in here
-- `.claude/skills/` - the four commands
-- `references/` - a researched playbook per command (rules with numbers, every one sourced)
-- `library/` - your graphics library (HyperFrames project)
-- `code/render_library.py` - renders every library element into the gallery page
-- `projects/` - one folder per video
-- `outputs/` - the pages and videos each command makes
+- `outputs/` - one page per step, plus the videos in `outputs/media/`
+- `library/prompt-motion/` - the downloaded library and your stars
+- `code/` - the page builders, the raw cutter and the library server
+- `references/` - researched playbooks (setup, library, editing), every rule sourced
+- `.claude/skills/avatar/` - the optional AI avatar step

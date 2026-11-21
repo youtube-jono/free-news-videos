@@ -1,0 +1,204 @@
+{
+ "source": "/Users/jonocatliff/Documents/Claude Code/free-news-videos/projects/raw-cut/raw.mp4",
+ "raw_length": 175.0,
+ "cut_length": 64.7,
+ "cuts": 6,
+ "removed_count": 8,
+ "settings": {
+  "max_pause": 0.35,
+  "air": 0.12,
+  "lufs": -14.0,
+  "crossfade": 0.012,
+  "silence_threshold_db": -45.0
+ },
+ "kept": [
+  {
+   "start": 12.05,
+   "end": 17.1,
+   "length": 5.05,
+   "text": "So you can now make insane motion graphics like the ones above, using Cloud Code in two minutes for free."
+  },
+  {
+   "start": 25.5667,
+   "end": 45.8333,
+   "length": 20.27,
+   "text": "The library is called Awesome Opus 5.5 Videos, which may qualify for the longest name in the history of humanity, and it replaces tools like Adobe After Effects. So check this out. At C tier, we have a button that turns into a loader and then into a music player. Next, at B tier, we have a recipe explainer, a logo reel, and a SaaS launch video."
+  },
+  {
+   "start": 56.35,
+   "end": 64.55,
+   "length": 8.2,
+   "text": "at A tier, this is where it gets crazier, we have a pixel art wizard casting a spell, a pop music video and a full motion designer show reel."
+  },
+  {
+   "start": 74.9667,
+   "end": 85.2167,
+   "length": 10.25,
+   "text": "But at S-tier, this is where things get crazy, because you can have San Francisco in 1906 rebuilt in 3D. You can have a game where you hunt cats inside a van and go starry night,"
+  },
+  {
+   "start": 122.3833,
+   "end": 134.3167,
+   "length": 11.93,
+   "text": "And you have an X-Wing squad taking on a Star Destroyer. Like, how frickin' crazy is that? Now, you can take this a step further by connecting it into hyperframes, and it'll make the motion graphics for you."
+  },
+  {
+   "start": 153.5667,
+   "end": 159.5667,
+   "length": 6.0,
+   "text": "this replaces tools like After Effects and Canva and CapCut while saving you $60 every single month."
+  },
+  {
+   "start": 163.4667,
+   "end": 166.4667,
+   "length": 3.0,
+   "text": "Comment motion down below and I'll send you over the links to get served for free."
+  }
+ ],
+ "removed": [
+  {
+   "start": 0.0,
+   "end": 12.05,
+   "length": 12.05,
+   "reason": "start trim: everything before the first good line",
+   "text": "The library's name is called O- The library- the library's called- So you can now make So you can now make insane motion graphics like the ones above in Cloud Code."
+  },
+  {
+   "start": 17.1,
+   "end": 25.567,
+   "length": 8.47,
+   "reason": "retake (said again at 0:32.73, that take kept)",
+   "text": "The- library is called- It's called Awesome Opus 5.5 Videos, which might qualify for the longest name in the history of humanity, and it replaces-"
+  },
+  {
+   "start": 45.833,
+   "end": 56.35,
+   "length": 10.52,
+   "reason": "false start + retake (said again at 1:03.98, that take kept)",
+   "text": "At A tier, we have a pixel art wizard casting a spell, and a pop music video, and a full-motion designer show reel. At A tier we have a pi-"
+  },
+  {
+   "start": 64.55,
+   "end": 74.967,
+   "length": 10.42,
+   "reason": "retake + stutter (said again at 1:23.05, that take kept)",
+   "text": "at S tier we have San Francisco in- In 1906, rebuilt in 3D, a game where you can hunt cats inside Van Do-"
+  },
+  {
+   "start": 85.217,
+   "end": 122.383,
+   "length": 37.17,
+   "reason": "false start + retake (said again at 2:10.42, that take kept)",
+   "text": "and also you can create an x-wing squad taking on a destroyer. And also you can have an X-Wing squad taking on a Star Destroyer. You can take- And lastly, you have an X-Wing squad taking on a Star Destroyer. How crazy is that? You can take this- And you also have an X-Wing squad t- And you also have an X-wing squad taking on a stop. And you also have an X-wing squad taking on a Star Destroyer. How crazy is that? Now you can take this step- now you can take this a step further by connecting it-"
+  },
+  {
+   "start": 134.317,
+   "end": 153.567,
+   "length": 19.25,
+   "reason": "false start + retake + stutter (said again at 2:39.10, that take kept)",
+   "text": "This replaces tools like- After Effects, Canva, CapCut, while saving you $60 every single month. Comment motion though- Comment motion dump- This replaces tools like, again, af- this replaces tools like After Effects, and Canva, and Com- This replaces-"
+  },
+  {
+   "start": 159.567,
+   "end": 163.467,
+   "length": 3.9,
+   "reason": "retake (said again at 2:47.72, that take kept)",
+   "text": "motion down below and I'll send you over the link and libraries to get served for free."
+  },
+  {
+   "start": 166.467,
+   "end": 175.0,
+   "length": 8.53,
+   "reason": "end trim: everything after the last good line",
+   "text": "Clod- So- Cloud Code can now-"
+  }
+ ],
+ "compare": {
+  "reference": "/Users/jonocatliff/Documents/Personal Workspace/edits/2026-11-13-shorts/Short 5 - motion graphics library.clips.json",
+  "reference_ranges": [
+   [
+    12.14,
+    17.06
+   ],
+   [
+    25.96,
+    28.84
+   ],
+   [
+    29.3,
+    35.16
+   ],
+   [
+    35.22,
+    45.86
+   ],
+   [
+    57.2,
+    64.7
+   ],
+   [
+    75.2,
+    84.96
+   ],
+   [
+    153.6,
+    159.5
+   ],
+   [
+    163.7,
+    166.44
+   ]
+  ],
+  "reference_length": 50.2,
+  "cut_length": 64.7,
+  "shared_seconds": 50.02,
+  "only_in_cut": 14.68,
+  "only_in_reference": 0.18
+ },
+ "cut_lufs": -14.54,
+ "cut_file_length": 64.7,
+ "check": {
+  "match": 0.956,
+  "differences": [
+   {
+    "op": "replace",
+    "expected": "two",
+    "heard": "2"
+   },
+   {
+    "op": "insert",
+    "expected": "",
+    "heard": "music"
+   },
+   {
+    "op": "replace",
+    "expected": "a tier",
+    "heard": "8th year"
+   },
+   {
+    "op": "replace",
+    "expected": "and go",
+    "heard": "goes"
+   },
+   {
+    "op": "replace",
+    "expected": "frickin",
+    "heard": "freaking"
+   },
+   {
+    "op": "insert",
+    "expected": "",
+    "heard": "further im gonna go a little"
+   },
+   {
+    "op": "replace",
+    "expected": "served",
+    "heard": "started"
+   }
+  ],
+  "doubled": [],
+  "problems": [],
+  "transcript": "So you can now make insane motion graphics like the ones above using Cloud Code In 2 Minutes for free. The library is called Awesome Opus 5.5 Videos. which may qualify for the longest name in the history of humanity, and it replaces tools like Adobe After Effects. So check this out. At C tier, we have a button that turns into a loader and then into a music player. music Next, at B tier we have a recipe explainer, a logo reel, and a SaaS launch video. At 8th year, this is where it gets crazier. We have a pixel art wizard casting a spell, a pop music video, and a full motion designer show reel. But at S-tier, this is where things get crazy, because you can have San Francisco in 1906 rebuilt in 3D. You can have a game where you hunt cats inside a van, goes Starry Night, and you have an X-Wing squad taking on a Star Destroyer. Like, how freaking crazy is that? Now, you can take this a step further. I'm gonna go a little further by connecting it into hyperframes, and it'll make the motion graphics for you. This replaces tools like After Effects and Canva and CapCut while saving you $60 every single month. Comment \"motion\" down below, and I'll send you over the links to get started for free.",
+  "round": 2
+ }
+}
