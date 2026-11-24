@@ -1,0 +1,100 @@
+{
+ "model": "gemini-3.8-flash",
+ "clip_seconds": 3.0,
+ "joins": [
+  {
+   "join": 1,
+   "cut_time": 4.9,
+   "raw_out": 17.1,
+   "raw_in": 25.9333,
+   "before": "Code in two minutes for free.",
+   "after": "The library is called Awesome Opus",
+   "first": {
+    "verdict": "clean",
+    "side": "none",
+    "time": 1.5,
+    "note": "natural transition between sentences with no audible artifacts"
+   },
+   "status": "clean"
+  },
+  {
+   "join": 2,
+   "cut_time": 24.8,
+   "raw_out": 45.8333,
+   "raw_in": 56.95,
+   "before": "reel, and a sass launch video.",
+   "after": "at A tier, this is where",
+   "first": {
+    "verdict": "clean",
+    "side": "none",
+    "time": 1.5,
+    "note": "natural transition between sentences"
+   },
+   "status": "clean"
+  },
+  {
+   "join": 3,
+   "cut_time": 32.4,
+   "raw_out": 64.55,
+   "raw_in": 74.9667,
+   "before": "a full motion designer show reel.",
+   "after": "But at S tier, this is",
+   "first": {
+    "verdict": "clean",
+    "side": "none",
+    "time": 1.5,
+    "note": "natural pause between sentences with no audible jump or clipping"
+   },
+   "status": "clean"
+  },
+  {
+   "join": 4,
+   "cut_time": 42.433,
+   "raw_out": 85.0,
+   "raw_in": 123.1833,
+   "before": "inside a van, goes starry night.",
+   "after": "and you have an X-Wing squad",
+   "first": {
+    "verdict": "clean",
+    "side": "none",
+    "time": 1.5,
+    "note": "smooth transition between sentences"
+   },
+   "status": "clean"
+  },
+  {
+   "join": 5,
+   "cut_time": 53.567,
+   "raw_out": 134.3167,
+   "raw_in": 153.5667,
+   "before": "make the motion graphics for you.",
+   "after": "This replaces tools like After Effects",
+   "first": {
+    "verdict": "clean",
+    "side": "none",
+    "time": 1.5,
+    "note": "natural pause between sentences"
+   },
+   "status": "clean"
+  },
+  {
+   "join": 6,
+   "cut_time": 59.567,
+   "raw_out": 159.5667,
+   "raw_in": 163.3333,
+   "before": "saving you $60 every single month.",
+   "after": "Come up motion down below and",
+   "first": {
+    "verdict": "clean",
+    "side": "none",
+    "time": null,
+    "note": "natural pause between sentences"
+   },
+   "status": "clean"
+  }
+ ],
+ "clean": 6,
+ "fixed": 0,
+ "flagged": 0,
+ "cost_usd": 0.01491
+}

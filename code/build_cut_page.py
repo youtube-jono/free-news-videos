@@ -3,8 +3,9 @@
 raw sound wave with every removed part shaded, the numbers, and the cut list.
 
 usage: python3 code/build_cut_page.py [projects/raw-cut]
-Reads <project>/cuts.json, raw.mp4 and cut.mp4 (from code/cut_raw.py). Writes
-outputs/3-cut.html, outputs/media/{raw-take,cut-take}.mp4 and outputs/media/waveform.png.
+Reads <project>/cuts.json, raw.mp4 and cut.mp4 (from code/cut_raw.py) and
+review.json (from code/review_cuts.py). Writes outputs/3-cut.html,
+outputs/media/{raw-take,cut-take}.mp4, waveform.png and cut-premiere.xml.
 """
 import html
 import json
@@ -16,6 +17,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
 from pages import OUT, page  # noqa: E402
+import premiere_xml  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MEDIA = OUT / "media"
@@ -39,6 +41,16 @@ EXTRA = """
 .tag.keep{background:var(--good-soft);color:var(--good)}.tag.cut{background:var(--accent-soft);color:var(--accent-dark)}
 tr.kept td{color:var(--ink)} tr.gone td.words{color:var(--muted-soft);text-decoration:line-through;text-decoration-color:var(--accent-line)}
 td.words{font-size:14px;max-width:520px}
+.joins{list-style:none;margin:0;padding:0}
+.joins li{display:grid;grid-template-columns:130px 120px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.joins li:first-child{border-top:0}
+.joins .num{white-space:nowrap}.joins .pill{justify-self:start}
+.prem .btn{text-decoration:none}
+.joins .w{font-size:14px;color:var(--muted)}.joins .w b{color:var(--ink);font-weight:500}
+.pill.a{background:#fbf0d9;border-color:#ecd6a6;color:#8a5a00}
+.prem{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.prem p{margin:6px 0 0;color:var(--muted)}
+@media(max-width:860px){.joins li{grid-template-columns:1fr}}
 @media(max-width:860px){.duo,.nums{grid-template-columns:1fr}.nums .big{font-size:40px}}
 """
 
@@ -109,6 +121,36 @@ def cut_list(cuts: dict) -> str:
 shrunk to {cuts['settings']['air']} s of air, a {int(cuts['settings']['crossfade'] * 1000)} ms crossfade at every join.</p></details>"""
 
 
+def review_card(project: Path) -> str:
+    path = project / "review.json"
+    if not path.exists():
+        return ""
+    rv = json.loads(path.read_text())
+    rows = []
+    for j in rv["joins"]:
+        last = j.get("second") or j["first"]
+        if j["status"] == "clean":
+            pill = '<span class="pill g">Clean</span>'
+        elif j["status"] == "fixed":
+            pill = f'<span class="pill a">Fixed: {E(j["first"]["verdict"])}</span>'
+        else:
+            pill = f'<span class="pill y">Check: {E(last["verdict"])}</span>'
+        rows.append(f'<li><span class="num">Join {j["join"]} · {clock(j["cut_time"])}</span>{pill}'
+                    f'<span class="w">...{E(j["before"])} <b>|</b> {E(j["after"])}... '
+                    f'<br>{E(last.get("note", ""))}</span></li>')
+    fixed = f", {rv['fixed']} nudged and fixed" if rv["fixed"] else ""
+    flagged = f", {rv['flagged']} to check by ear" if rv["flagged"] else ""
+    return f"""<div class="card"><h2>Gemini review <small>{rv['clean']} of {len(rv['joins'])} joins clean{fixed}{flagged}</small></h2>
+<ul class="joins">{''.join(rows)}</ul>
+<p class="small">Gemini Flash listened to 3 seconds around every join: clipped word, double word or audible jump. About ${rv['cost_usd']:.2f} for the whole review.</p></div>"""
+
+
+def premiere_card() -> str:
+    return """<div class="card prem"><div><h2 style="margin:0">Open in Premiere</h2>
+<p>In Premiere: File, Import, pick cut-premiere.xml. Every cut sits on the raw file, so you can still slide it.</p></div>
+<a class="btn primary" href="media/cut-premiere.xml" download>Download cut-premiere.xml</a></div>"""
+
+
 def build(project: Path) -> Path:
     cuts = json.loads((project / "cuts.json").read_text())
     MEDIA.mkdir(parents=True, exist_ok=True)
@@ -116,6 +158,7 @@ def build(project: Path) -> Path:
     web_copy(project / "cut.mp4", MEDIA / "cut-take.mp4")
     raw_len, cut_len = cuts["raw_length"], cuts["cut_length"]
     waveform(project / "raw.mp4", cuts["removed"], raw_len, MEDIA / "waveform.png")
+    premiere_xml.build(project, MEDIA / "cut-premiere.xml")
     ticks = "".join(f"<span>{clock(raw_len * i / 6)}</span>" for i in range(7))
     body = f"""<div class="card">
 <div class="duo">
@@ -128,13 +171,15 @@ def build(project: Path) -> Path:
 <div class="nums">
 <div><div class="big">{clock(raw_len)}</div><div class="label">raw take</div></div>
 <div><div class="big">{clock(cut_len)}</div><div class="label">after the cut</div></div>
-<div><div class="big">{cuts['removed_count']}</div><div class="label">cuts made</div></div>
+<div><div class="big">{cuts['removed_count']}</div><div class="label">pieces cut out</div></div>
 </div></div>
+{review_card(project)}
+{premiere_card()}
 {cut_list(cuts)}"""
     out = OUT / "3-cut.html"
-    html_page = page("Raw take cut", "Step 3 · Cut", 'Cut from the <span class="hl">sound</span>',
-                     "Claude cut your raw take from the sound wave: start and end trimmed, dead air and retakes gone.",
-                     f"No editor, no timeline. {spoken_length(raw_len)} became {spoken_length(cut_len)}.", body)
+    html_page = page("Raw take cut", "Step 3 · Cut", 'Cut, checked, in <span class="hl">Premiere</span>',
+                     f"{cuts.get('transcriber', 'Whisper').split()[0]} timed every word, Claude cut the retakes and dead air, Gemini listened to every join.",
+                     f"{spoken_length(raw_len)} became {spoken_length(cut_len)}, and it opens in Premiere so you keep control.", body)
     out.write_text(html_page.replace("</style>", EXTRA + "</style>", 1))
     return out
 

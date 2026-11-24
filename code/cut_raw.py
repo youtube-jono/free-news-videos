@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Cut a raw talking-head take by itself, from the sound wave and the transcript.
 
-usage: python3 code/cut_raw.py <raw video> [--out DIR] [--compare clips.json --compare-offset S]
+usage: .venv/bin/python code/cut_raw.py <raw video> [--out DIR] [--compare clips.json --compare-offset S]
 
-1. Transcribe with word timings (whisper small.en, piece by piece so times don't drift).
+1. Transcribe with word timings: WhisperX (small.en + forced alignment) when installed,
+   else whisper small.en piece by piece so times don't drift. NO_WHISPERX=1 forces whisper.
 2. Find every silence with ffmpeg silencedetect (threshold = room noise + 10 dB).
 3. Pick the words to keep (code/cut_takes.py): last take of every line, no false
    starts, stutters, fumbles, or stray words before the start or after the end.
@@ -35,12 +36,12 @@ def load_words(src: Path, work: Path) -> tuple:
     stamp = f"{src.stat().st_size}:{int(src.stat().st_mtime)}"
     if cache.exists():
         saved = json.loads(cache.read_text())
-        if saved.get("stamp") == stamp:
+        if saved.get("stamp") == stamp and saved.get("engine") == cut_audio.engine():
             if "dips" in saved:
                 return saved["words"], saved["silences"], saved["dips"], saved["threshold"]
     words, gaps, thr = cut_audio.transcribe(src, work)
     dips = cut_audio.silences(work / "audio.wav", thr + 5, 0.04)
-    cache.write_text(json.dumps({"stamp": stamp, "words": words, "silences": gaps,
+    cache.write_text(json.dumps({"stamp": stamp, "engine": cut_audio.engine(), "words": words, "silences": gaps,
                                  "dips": dips, "threshold": thr}))
     return words, gaps, dips, thr
 
@@ -234,7 +235,9 @@ def main() -> None:
     for r, (f, l) in enumerate(keep_runs):
         neighbours[(r, "start")] = tokens(words[max(0, f - 5):f])
         neighbours[(r, "end")] = tokens(words[l + 1:l + 6])
-    result = {"source": str(src), "raw_length": round(info["duration"], 2)}
+    result = {"source": str(src), "raw_length": round(info["duration"], 2),
+              "transcriber": "WhisperX small.en + wav2vec2 alignment" if cut_audio.engine() == "whisperx"
+              else "whisper small.en (whisper.cpp)"}
     cut = out / "cut.mp4"
     rounds = 1 if args.no_render else MAX_ROUNDS
     for n in range(1, rounds + 1):

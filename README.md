@@ -13,7 +13,7 @@ Open this folder in Claude Code and type these seven prompts, in order:
 
 1. `Install HyperFrames and turn my short into a video with captions` - the plain "before".
 2. `Download every motion graphic from prompt-motion.com into a library I can star and remove` - then run `python3 code/serve.py` and star your favourites.
-3. `Cut this raw recording: trim the start and end and remove the dead air` - Claude edits from the sound wave.
+3. `Cut this raw recording with WhisperX, have Gemini review every cut, then open it in Premiere` - WhisperX times every word, Claude cuts, Gemini Flash listens to every join (under a cent), and the cut opens in Premiere as an XML sequence. Needs `uv pip install whisperx` in `.venv` and a free GEMINI_API_KEY.
 4. `Edit my short with the motion graphics I starred` - the "after".
 5. `Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Blotato` - nothing posts without your go.
 

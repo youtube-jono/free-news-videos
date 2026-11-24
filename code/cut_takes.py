@@ -29,7 +29,7 @@ FILLERS = {"um", "uh", "oh", "er", "ah", "hmm", "uhm", "erm"}
 STOP = set("""a an the and or but so to of in on at for with by from as is are was
 were be been it its it's this that these those i i'm i'll you you're your we our they
 he she them his her my me can could will would just now then there here what which
-who how like also have has had do does did not no yes if into up out about over get
+who how where when why like also have has had do does did not no yes if into up out about over get
 got one all very really""".split())
 
 

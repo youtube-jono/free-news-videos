@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
+import cut_whisperx
+
 RATE = 16000
 FRAME_S = 0.01
 PIECE_S = 14.0         # longest piece whisper hears at once
@@ -169,13 +171,22 @@ def _whisper_pieces(files: list) -> list:
     return out
 
 
+def engine() -> str:
+    """'whisperx' when it is installed (word times aligned to the sound), else 'whisper'."""
+    return "whisperx" if cut_whisperx.available() and not os.environ.get("NO_WHISPERX") else "whisper"
+
+
 def transcribe(src: Path, work: Path) -> tuple:
-    """Returns (words, silences, threshold) for src, with drift-free timings."""
+    """Returns (words, silences, threshold) for src, with drift-free timings.
+    WhisperX first (forced alignment, whole file at once); whisper in short
+    pieces as the fallback."""
     work.mkdir(parents=True, exist_ok=True)
     wav = work / "audio.wav"
     samples = extract_wav(src, wav)
     thr = silence_threshold(samples)
     gaps = silences(wav, thr)
+    if engine() == "whisperx":
+        return pull_out_of_silence(dedupe(cut_whisperx.words(wav)), gaps), gaps, thr
     spans = pieces(gaps, len(samples) / RATE, frame_db(samples))
     files, offsets = [], []
     for i, (a, b) in enumerate(spans):
