@@ -13,3 +13,6 @@ logs/
 *.webm
 *.mkv
 library/prompt-motion/state.tmp
+
+# Mixkit music bed: rebuilt by projects/animations/build.py --sound, not redistributed
+projects/sound/assets/music-bed.mp3

@@ -13,7 +13,7 @@ Turn a raw talking-head take into a finished, edited, posted short for $0, with 
 | 5 | Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Blotato | `outputs/5-post.html` (captions per platform) |
 | opt | AI avatar reads the same script (HeyGen, paid) | `.claude/skills/avatar/` - only after the person says yes to the cost |
 
-`outputs/0-start-here.html` lists every step. `python3 code/pages.py` rebuilds pages 0, 1, 4 and 5.
+`outputs/0-start-here.html` lists every step. `python3 code/pages.py` rebuilds pages 0, 1, 4, 5 (post), 5-animations and 6-sound. Prompts 5 and 6 (animations, sound + music) build from `projects/animations/build.py` (`--sound` writes `projects/sound/`); `code/sound_strip.py` draws the step 6 track strip.
 
 ## Rules
 - Free by default. No paid key, no cloud render, no HeyGen unless the person says yes to the cost.
