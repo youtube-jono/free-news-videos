@@ -9,7 +9,7 @@ video as HTML and HyperFrames (open source, by HeyGen) renders it to MP4 on your
 - No API keys. The AI avatar (HeyGen) is the only paid, optional step.
 
 ## Use it
-Open this folder in Claude Code and type these five prompts, in order:
+Open this folder in Claude Code and type these seven prompts, in order:
 
 1. `Install HyperFrames and turn my short into a video with captions` - the plain "before".
 2. `Download every motion graphic from prompt-motion.com into a library I can star and remove` - then run `python3 code/serve.py` and star your favourites.

@@ -40,8 +40,10 @@ def page(title, kicker, h1, what, why, body):
 STAGES = [
     ("Install + the before", "Install HyperFrames and turn my short into a video with captions", "1-before.html", "The plain version, before any style."),
     ("Library", "Download every motion graphic from prompt-motion.com into a library I can star and remove", "http://127.0.0.1:8792/2-library.html", "240 motion graphics. You star the keepers."),
-    ("Cut the raw take", "Cut this raw recording: trim the start and end and remove the dead air", "3-cut.html", "Claude edits from the sound wave."),
+    ("Cut the raw take", "Cut this raw recording with WhisperX, have Gemini review every cut, then open it in Premiere", "3-cut.html", "Claude cuts from the words and the sound wave."),
     ("The after", "Edit my short with the motion graphics I starred", "4-after.html", "Same footage, with the library."),
+    ("Animations", "Add animations on the key words: a circle, a hover and a highlight", "4-after.html", "Three effects that point at the key word."),
+    ("Sound + music", "Add sound effects on every graphic and a Suno music track under the edit", "4-after.html", "Whooshes, pops and one music track."),
     ("Post it", "Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Blotato", "5-post.html", "Captions per platform, your go first."),
 ]
 
@@ -50,14 +52,14 @@ def start_here():
     rows = "".join(
         f'<li><div class="n">{i}</div><div><div class="t">{E(t)}</div><div class="prompt">{E(p)}</div><div class="d">{E(d)}</div></div>'
         f'<a class="btn" href="{E(href)}">Open</a></li>' for i, (t, p, href, d) in enumerate(STAGES, 1))
-    body = f"""<div class="card"><h2>The five prompts</h2><ol class="steps">{rows}</ol></div>
+    body = f"""<div class="card"><h2>The seven prompts</h2><ol class="steps">{rows}</ol></div>
 <details class="card"><summary>Install in one minute</summary>
 <ol><li>Install Node 22 and ffmpeg (<span class="var">brew install node ffmpeg</span>).</li>
 <li>Open this folder in Claude Code.</li><li>Type prompt 1. Claude installs HyperFrames and renders your first video.</li>
 <li>For the library page, run <span class="var">python3 code/serve.py</span> once.</li></ol>
 <p class="small">Everything runs free on your computer. The AI avatar (HeyGen) is the only paid, optional step.</p></details>"""
     return page("Start here", "Start here · Free video editing with Claude Code", 'Edit your shorts <span class="hl">free</span>',
-                "Five plain prompts take a raw talking-head take to a finished, posted short.",
+                "Seven plain prompts take a raw talking-head take to a finished, posted short.",
                 "Open each step below to see what it made.", body)
 
 
