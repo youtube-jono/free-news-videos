@@ -106,7 +106,7 @@ def post():
 <li>One caption per platform, written for how each one works.</li>
 <li>Blotato schedules all four at 11am Toronto, each with its own render.</li>
 <li>Nothing goes out until you say go. This short already went live on 14 Nov.</li></ul></details>"""
-    return page("Post plan", "Step 5 · Post it", 'Post it <span class="hl">everywhere</span>',
+    return page("Post plan", "Step 7 · Post it", 'Post it <span class="hl">everywhere</span>',
                 "Wrote a caption for TikTok, Instagram, X and YouTube Shorts and lined up the schedule in Blotato.",
                 "One prompt, four platforms. You press go.", body)
 
