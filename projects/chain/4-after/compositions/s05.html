@@ -1,0 +1,46 @@
+<template>
+  <!-- s05: hook 5 (light): LinkedIn on 'LinkedIn', the real Apify actor practicaltools/linkedin-jobs and its README price ($0.001 a job = $1.00 per 1,000) -->
+  <style>
+    #s05 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s05 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s05 .bg { position: absolute; inset: 0; }
+    #s05 svg { display: block; flex: none; }
+    #s05 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s05 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s05 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s05 .bg { background: #f4f2ee; }
+    #s05 .logo { position: absolute; left: 470px; top: 286px; width: 140px; height: 140px; }
+    #s05 .act { position: absolute; left: 70px; top: 470px; width: 940px; height: 430px; border-radius: 30px; background: #fff; box-shadow: 0 24px 60px rgba(17,18,20,0.12); padding: 40px 46px; }
+    #s05 .atop { display: flex; align-items: center; gap: 24px; }
+    #s05 .atop .ic { width: 96px; height: 96px; border-radius: 22px; background: #0a66c2; display: flex; align-items: center; justify-content: center; }
+    #s05 .atop .ic img { width: 60px; height: 60px; filter: brightness(0) invert(1); }
+    #s05 h3 { font: 700 44px/1.1 "Inter"; color: #1b1b1b; letter-spacing: -0.02em; }
+    #s05 .by { margin-top: 8px; display: flex; align-items: center; gap: 10px; font: 500 32px/1 "Inter"; color: #6b6f76; }
+    #s05 .by img { width: 34px; height: 34px; }
+    #s05 .pr { margin-top: 54px; font: 800 92px/1 "Inter"; color: #1b1b1b; letter-spacing: -0.04em; }
+    #s05 .pr small { font: 500 40px/1 "Inter"; color: #6b6f76; letter-spacing: 0; }
+
+  </style>
+  <div id="s05" data-composition-id="s05" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <img class="logo" src="assets/logos/linkedin.svg" alt="">
+      <div class="act">
+        <div class="atop"><div class="ic"><img src="assets/logos/linkedin.svg" alt=""></div><div><h3>Advanced LinkedIn Jobs Scraper</h3><div class="by"><img src="assets/logos-library/gilbarbara/apify.svg" alt="">Practical Tools &middot; Apify Store</div></div></div>
+        <div class="pr">$1.00<small> / 1,000 jobs</small></div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s05 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".logo", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power3.out" }, 0);
+      tl.fromTo(id + ".act", { y: 60, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 0.021);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

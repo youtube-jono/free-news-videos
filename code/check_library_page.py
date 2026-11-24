@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "library" / "prompt-motion" / "state.json"
-SHOT = ROOT / "outputs" / "shots" / "2-library.png"
+SHOT = ROOT / "outputs" / "shots" / "3-library.png"
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8792
 
 
@@ -24,7 +24,7 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(f"http://127.0.0.1:{PORT}/2-library.html", wait_until="networkidle")
+    page.goto(f"http://127.0.0.1:{PORT}/3-library.html", wait_until="networkidle")
     page.wait_for_timeout(800)
     SHOT.parent.mkdir(parents=True, exist_ok=True)
     page.screenshot(path=str(SHOT))
@@ -37,7 +37,7 @@ with sync_playwright() as p:
     count = page.locator(".count .big").inner_text()
     page.locator(".seg button[data-filter=favourite]").click()
     visible = page.locator(".item:not([hidden])").count()
-    page.screenshot(path=str(SHOT.with_name("2-library-starred.png")))
+    page.screenshot(path=str(SHOT.with_name("3-library-starred.png")))
     page.locator(".seg button[data-filter=all]").click()
     first.locator(".star").click()
     page.wait_for_timeout(600)

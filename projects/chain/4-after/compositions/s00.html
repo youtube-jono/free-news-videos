@@ -1,0 +1,40 @@
+<template>
+  <!-- s00: hook title 'NEVER PAY FOR / SCRAPING' over the five hook shots, readable by 0.3 s, out at 2.16 -->
+  <style>
+    #s00 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s00 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s00 .bg { position: absolute; inset: 0; }
+    #s00 svg { display: block; flex: none; }
+    #s00 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s00 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s00 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s00 .bg { display: none; }
+    #s00 .t { position: absolute; left: 0; right: 0; top: 34px; text-align: center; font-family: "Anton", var(--font-ui); text-transform: uppercase; }
+    #s00 .l1 { display: inline-block; font-size: 96px; line-height: 1.0; padding: 10px 28px 4px; background: #111; color: #fff; border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,0.25); }
+    #s00 .l2 { display: inline-block; margin-top: 10px; font-size: 104px; line-height: 1.0; padding: 8px 28px 2px; background: var(--marker); color: #111; border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,0.22); }
+    #s00 .w { display: inline-block; margin: 0 10px; }
+
+  </style>
+  <div id="s00" data-composition-id="s00" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="t"><span class="l1"><span class="w">Never</span><span class="w">pay</span><span class="w">for</span></span><br><span class="l2"><span class="w">scraping</span></span></div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s00 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".l1", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power3.out", transformOrigin: "50% 50%" }, 0);
+      tl.fromTo(id + ".l1 .w", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.16, ease: "power3.out", stagger: 0.05 }, 0.074);
+      tl.fromTo(id + ".l2", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out", transformOrigin: "0% 50%" }, 0.262);
+      tl.fromTo(id + ".l2 .w", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.out" }, 0.309);
+      tl.to(id + ".t", { scale: 1.05, duration: 1.7, ease: "sine.inOut" }, 0.488);
+      tl.to(id + ".t", { opacity: 0, y: -30, duration: 0.14, ease: "power2.in" }, 2.008);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s00"] = tl;
+    })();
+  </script>
+</template>

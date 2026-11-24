@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; font-family:Arial, Helvetica, sans-serif; }
+#root { position:relative; width:100%; height:100%; }
+#face { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:57% 50%; }
+.title { position:absolute; top:220px; left:60px; right:60px; text-align:center; color:#fff; font-size:72px; font-weight:700; text-shadow:0 2px 6px #000; }
+.cap { position:absolute; top:1380px; left:60px; right:60px; text-align:center; color:#fff; font-size:64px; font-weight:700; text-shadow:0 2px 6px #000; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.7" data-width="1080" data-height="1920" data-fps="30">
+<video id="face" class="clip" src="assets/a-roll.mp4" data-start="0" data-duration="25.7" data-track-index="1" data-has-audio="true" playsinline></video>
+<div class="clip title" data-start="0" data-duration="3" data-track-index="2">Agent Reach</div>
+<div class="clip cap" data-start="0.07" data-duration="0.56" data-track-index="3">So you never</div>
+<div class="clip cap" data-start="0.63" data-duration="0.44" data-track-index="3">have to pay</div>
+<div class="clip cap" data-start="1.07" data-duration="0.58" data-track-index="3">for X,</div>
+<div class="clip cap" data-start="1.66" data-duration="0.46" data-track-index="3">LinkedIn,</div>
+<div class="clip cap" data-start="2.12" data-duration="0.90" data-track-index="3">or Reddit scraping</div>
+<div class="clip cap" data-start="3.02" data-duration="0.58" data-track-index="3">again,</div>
+<div class="clip cap" data-start="3.60" data-duration="0.68" data-track-index="3">thanks to this</div>
+<div class="clip cap" data-start="4.28" data-duration="1.22" data-track-index="3">free GitHub repo.</div>
+<div class="clip cap" data-start="5.50" data-duration="0.74" data-track-index="3">It&#x27;s called Agent</div>
+<div class="clip cap" data-start="6.24" data-duration="0.36" data-track-index="3">Reach,</div>
+<div class="clip cap" data-start="6.60" data-duration="0.60" data-track-index="3">and it gives</div>
+<div class="clip cap" data-start="7.20" data-duration="1.22" data-track-index="3">Claude a built-in</div>
+<div class="clip cap" data-start="8.42" data-duration="0.82" data-track-index="3">scraper to read</div>
+<div class="clip cap" data-start="9.24" data-duration="0.60" data-track-index="3">sites that would</div>
+<div class="clip cap" data-start="9.84" data-duration="1.18" data-track-index="3">normally be blocked</div>
+<div class="clip cap" data-start="11.02" data-duration="0.56" data-track-index="3">without having to</div>
+<div class="clip cap" data-start="11.58" data-duration="0.70" data-track-index="3">pay for tools</div>
+<div class="clip cap" data-start="12.28" data-duration="1.72" data-track-index="3">like Apify.</div>
+<div class="clip cap" data-start="14.00" data-duration="0.70" data-track-index="3">Why this matters</div>
+<div class="clip cap" data-start="14.70" data-duration="0.48" data-track-index="3">is that most</div>
+<div class="clip cap" data-start="15.18" data-duration="0.84" data-track-index="3">people build things</div>
+<div class="clip cap" data-start="16.02" data-duration="0.86" data-track-index="3">nobody wants because</div>
+<div class="clip cap" data-start="16.88" data-duration="0.96" data-track-index="3">they just guess.</div>
+<div class="clip cap" data-start="17.84" data-duration="0.48" data-track-index="3">But now,</div>
+<div class="clip cap" data-start="18.32" data-duration="0.76" data-track-index="3">Claude can read</div>
+<div class="clip cap" data-start="19.08" data-duration="0.78" data-track-index="3">what your customers</div>
+<div class="clip cap" data-start="19.86" data-duration="0.88" data-track-index="3">are actually saying</div>
+<div class="clip cap" data-start="20.74" data-duration="0.56" data-track-index="3">when they&#x27;re being</div>
+<div class="clip cap" data-start="21.30" data-duration="0.84" data-track-index="3">brutally honest on</div>
+<div class="clip cap" data-start="22.14" data-duration="1.50" data-track-index="3">these platforms.</div>
+<div class="clip cap" data-start="23.64" data-duration="0.58" data-track-index="3">Comment REACH,</div>
+<div class="clip cap" data-start="24.23" data-duration="0.32" data-track-index="3">and I&#x27;ll send</div>
+<div class="clip cap" data-start="24.55" data-duration="0.38" data-track-index="3">you over the</div>
+<div class="clip cap" data-start="24.93" data-duration="0.77" data-track-index="3">GitHub link.</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.from(".title", { opacity: 0, duration: 0.5 }, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body></html>

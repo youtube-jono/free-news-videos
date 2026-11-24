@@ -1,0 +1,58 @@
+<template>
+  <!-- s10: 'sites that would normally be blocked': Reddit's real network-security block page (its wording), BLOCKED stamp on 'blocked' (10.19) -->
+  <style>
+    #s10 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s10 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s10 .bg { position: absolute; inset: 0; }
+    #s10 svg { display: block; flex: none; }
+    #s10 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s10 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s10 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s10 .bg { background: #eef0f4; }
+    #s10 .win { position: absolute; left: 50px; top: 120px; width: 980px; height: 800px; border-radius: 30px; background: #fff; box-shadow: 0 30px 70px rgba(17,18,20,0.16); overflow: hidden; }
+    #s10 .chrome { height: 96px; background: #f1f2f5; display: flex; align-items: center; gap: 14px; padding: 0 30px; }
+    #s10 .chrome i { width: 20px; height: 20px; border-radius: 50%; background: #d7d9de; display: block; }
+    #s10 .url { margin-left: 18px; flex: 1; height: 58px; border-radius: 29px; background: #fff; display: flex; align-items: center; padding: 0 26px; font: 500 32px/1 "Inter"; color: #555; position: relative; overflow: hidden; }
+    #s10 .load { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: var(--accent); transform-origin: 0 50%; }
+    #s10 .rh { height: 110px; display: flex; align-items: center; gap: 18px; padding: 0 40px; border-bottom: 2px solid #edeff1; font: 800 48px/1 "Inter"; color: #ff4500; letter-spacing: -0.03em; }
+    #s10 .rh img { width: 66px; height: 66px; }
+    #s10 .msg { padding: 70px 70px 0; text-align: center; }
+    #s10 .msg h2 { font: 800 60px/1.12 "Inter"; color: #1a1a1b; letter-spacing: -0.03em; }
+    #s10 .msg p { margin-top: 28px; font: 400 38px/1.3 "Inter"; color: #576f76; }
+    #s10 .stamp { position: absolute; left: 230px; top: 560px; width: 620px; height: 170px; border: 12px solid var(--danger); border-radius: 26px; color: var(--danger); display: flex; align-items: center; justify-content: center; font: 400 128px/1 "Anton"; letter-spacing: 0.04em; background: rgba(255,255,255,0.9); }
+
+  </style>
+  <div id="s10" data-composition-id="s10" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="win">
+        <div class="chrome"><i></i><i></i><i></i><div class="url">reddit.com/r/smallbusiness<div class="load"></div></div></div>
+        <div class="rh"><img src="assets/logos/reddit.svg" alt="">reddit</div>
+        <div class="msg">
+          <h2>You've been blocked by network security.</h2>
+          <p>To continue, log in to your Reddit account or use your developer token</p>
+        </div>
+      </div>
+      <div class="stamp">BLOCKED</div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s10 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".win", { y: 80, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0);
+      tl.fromTo(id + ".load", { scaleX: 0 }, { scaleX: 0.8, duration: 0.45, ease: "power1.out" }, 0.017);
+      tl.to(id + ".load", { opacity: 0, duration: 0.1 }, 0.203);
+      tl.set(id + ".msg", { opacity: 0 }, 0);
+      tl.to(id + ".msg", { opacity: 1, duration: 0.15, ease: "power2.out" }, 0.203);
+      tl.fromTo(id + ".msg h2", { y: 20 }, { y: 0, duration: 0.25, ease: "power3.out" }, 0.203);
+      tl.set(id + ".stamp", { opacity: 0, scale: 1.8 }, 0);
+      tl.to(id + ".stamp", { opacity: 1, scale: 1, duration: 0.16, ease: "power3.in" }, 0.821);
+      tl.to(id + ".win", { x: 6, duration: 0.05, yoyo: true, repeat: 1, ease: "none" }, 1.079);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,56 @@
+<template>
+  <!-- s11: 'without having to pay for tools like Apify': Apify's real plans (Free $0, Starter $19, Scale $199, Business $999); paid ones ring on 'pay' (11.54) and get struck on 'Apify' (12.58) -->
+  <style>
+    #s11 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s11 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s11 .bg { position: absolute; inset: 0; }
+    #s11 svg { display: block; flex: none; }
+    #s11 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s11 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s11 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s11 .bg { background: #f6f7f9; }
+    #s11 .hd { position: absolute; left: 70px; top: 70px; right: 70px; display: flex; align-items: center; justify-content: space-between; }
+    #s11 .hd img { width: 250px; height: 69px; }
+    #s11 .hd span { font: 800 56px/1 "Inter"; color: #1b1b1b; letter-spacing: -0.03em; }
+    #s11 .grid { position: absolute; left: 60px; top: 200px; width: 960px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    #s11 .plan { height: 330px; border-radius: 28px; background: #fff; box-shadow: 0 18px 44px rgba(17,18,20,0.1); padding: 36px 40px; position: relative; }
+    #s11 .plan .n { font: 700 40px/1 "Inter"; color: #63666e; }
+    #s11 .plan .p { margin-top: 30px; font: 800 120px/1 "Inter"; color: #1b1b1b; letter-spacing: -0.045em; }
+    #s11 .plan .p small { font: 600 40px/1 "Inter"; color: #63666e; letter-spacing: 0; }
+    #s11 .plan.paid { outline: 0px solid var(--danger); }
+    #s11 .ring { position: absolute; inset: 0; border-radius: 28px; border: 6px solid var(--danger); opacity: 0; }
+    #s11 .strike { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; pointer-events: none; }
+    #s11 .strike path { fill: none; stroke: var(--danger); stroke-width: 22; stroke-linecap: round; }
+
+  </style>
+  <div id="s11" data-composition-id="s11" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="hd"><img src="assets/logos-library/gilbarbara/apify.svg" alt=""><span>Pricing</span></div>
+      <div class="grid">
+        <div class="plan "><div class="n">Free</div><div class="p">$0<small>/mo</small></div></div>
+        <div class="plan paid"><div class="n">Starter</div><div class="p">$19<small>/mo</small></div><div class=ring></div></div>
+        <div class="plan paid"><div class="n">Scale</div><div class="p">$199<small>/mo</small></div><div class=ring></div></div>
+        <div class="plan paid"><div class="n">Business</div><div class="p">$999<small>/mo</small></div><div class=ring></div></div>
+      </div>
+      <svg class="strike" viewBox="0 0 1080 960"><path class="s1" d="M560 240 L1000 520"/><path class="s2" d="M80 590 L1000 880"/></svg>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s11 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".cam", { y: 60, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 0);
+      tl.fromTo(id + ".plan", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power3.out", stagger: 0.07 }, 0.063);
+      tl.to(id + ".ring", { opacity: 1, duration: 0.15, ease: "power2.out", stagger: 0.1 }, 0.529);
+      tl.set(id + ".strike path", { drawSVG: "0%" }, 0);
+      tl.to(id + ".s1", { drawSVG: "100%", duration: 0.2, ease: "power2.out" }, 1.585);
+      tl.to(id + ".s2", { drawSVG: "100%", duration: 0.24, ease: "power2.out" }, 1.729);
+      tl.to(id + ".plan.paid", { opacity: 0.45, duration: 0.25, ease: "power2.out" }, 1.768);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

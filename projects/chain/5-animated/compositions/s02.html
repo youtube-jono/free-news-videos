@@ -1,0 +1,44 @@
+<template>
+  <!-- s02: hook 2 (dark): Apify's real Scale plan, $199 a month (apify.com/pricing) -->
+  <style>
+    #s02 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s02 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s02 .bg { position: absolute; inset: 0; }
+    #s02 svg { display: block; flex: none; }
+    #s02 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s02 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s02 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s02 .bg { background: radial-gradient(120% 90% at 50% 60%, #22242a 0%, #0e0f12 70%); }
+    #s02 .modal { position: absolute; left: 120px; top: 290px; width: 840px; height: 610px; border-radius: 36px; background: #1b1c21; border: 2px solid #2c2e35; box-shadow: 0 40px 90px rgba(0,0,0,0.5); text-align: center; padding-top: 50px; }
+    #s02 .lg { display: flex; align-items: center; justify-content: center; gap: 16px; font: 700 44px/1 "Inter"; color: #fff; }
+    #s02 .lg img { width: 64px; height: 64px; }
+    #s02 h2 { margin-top: 40px; font: 700 46px/1.1 "Inter"; color: #a3a6ad; }
+    #s02 .pr { margin-top: 16px; font: 800 150px/1 "Inter"; color: #fff; letter-spacing: -0.05em; }
+    #s02 .pr small { font-size: 54px; color: #a3a6ad; letter-spacing: 0; }
+    #s02 .btn { margin: 40px auto 0; width: 560px; height: 100px; border-radius: 20px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font: 700 42px/1 "Inter"; }
+
+  </style>
+  <div id="s02" data-composition-id="s02" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="modal">
+        <div class="lg"><img src="assets/logos-library/gilbarbara/apify.svg" alt="">apify</div>
+        <h2>Scale plan</h2>
+        <div class="pr">$199<small>/mo</small></div>
+        <div class="btn">Upgrade</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s02 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".modal", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.out" }, 0);
+      tl.fromTo(id + ".pr", { scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.out" }, 0.05);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

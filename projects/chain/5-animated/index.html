@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- agent-reach, draft 1 (2026-11-23). "Your AI can read X, Reddit and YouTube for free" (Agent Reach, github.com/Panniantong/Agent-Reach).
+         One story: a $199/mo scraping bill drops to $0 -> X, LinkedIn, Reddit -> the free repo -> its name mid-frame (cut 1) ->
+         Claude + Agent Reach, the built-in scraper reads reddit/x/youtube -> Reddit's block page -> Apify's paid plans struck (mid-frame, cut 2) ->
+         an app with 0 customers -> they just guess -> Claude reads what customers say -> full frame brutally honest posts (cut 3) -> Comment REACH.
+         Scenes are compositions/sNN.html (written by build_scenes.py), captions compositions/captions.html, sound compositions/sound.html. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
+    <script>gsap.registerPlugin(SplitText, CustomEase, DrawSVGPlugin);</script>
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="assets/moves.css" />
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="assets/backgrounds/aura.css" />
+    <link rel="stylesheet" href="assets/moves-in.css" />
+    <link rel="stylesheet" href="assets/moves-out.css" />
+    <link rel="stylesheet" href="assets/moves-fx.css" />
+    <link rel="stylesheet" href="assets/face-moves.css" />
+    <script src="assets/moves.js"></script>
+    <script src="assets/layout.js"></script>
+    <script src="assets/moves-in.js"></script>
+    <script src="assets/moves-out.js"></script>
+    <script src="assets/moves-fx.js"></script>
+    <script src="assets/face-moves.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); font-family: var(--font-ui); color: var(--ink); }
+      #ground { position: absolute; inset: 0; background: var(--ground); }
+      .top { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; overflow: hidden; z-index: 1; isolation: isolate; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+      #face { position: absolute; left: 0; top: 960px; width: 1080px; height: 960px; z-index: 2; }
+      #face .fm-shake > img { object-position: 53% 30%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.056" data-width="1080" data-height="1920">
+      <div id="ground"></div>
+
+      <!-- GRAPHICS (Layout slot "graphic"): one host per beat, back to back -->
+      <div id="gfx" class="top">
+        <!-- HOOK "So you never have to pay for X, LinkedIn, or Reddit scraping again": bill (light) -> limit (dark) -> $0 (blue) -> X (black) -> LinkedIn (light) -> Reddit (orange). Cuts 0.42 / 0.88 / 1.34 / 1.80 / 2.22 -->
+        <div id="s01" class="top" data-composition-id="s01" data-composition-src="compositions/s01.html" data-start="0" data-duration="0.459" data-track-index="1" data-width="1080" data-height="960"></div>
+        <div id="s02" class="top" data-composition-id="s02" data-composition-src="compositions/s02.html" data-start="0.459" data-duration="0.353" data-track-index="3" data-width="1080" data-height="960"></div>
+        <div id="s03" class="top" data-composition-id="s03" data-composition-src="compositions/s03.html" data-start="0.812" data-duration="0.412" data-track-index="1" data-width="1080" data-height="960"></div>
+        <div id="s04" class="top" data-composition-id="s04" data-composition-src="compositions/s04.html" data-start="1.224" data-duration="0.556" data-track-index="3" data-width="1080" data-height="960"></div>
+        <div id="s05" class="top" data-composition-id="s05" data-composition-src="compositions/s05.html" data-start="1.78" data-duration="0.477" data-track-index="1" data-width="1080" data-height="960"></div>
+        <div id="s06" class="top" data-composition-id="s06" data-composition-src="compositions/s06.html" data-start="2.244" data-duration="1.27" data-track-index="3" data-width="1080" data-height="960"></div>
+        <div id="s00" class="top" data-composition-id="s00" data-composition-src="compositions/s00.html" data-start="0" data-duration="2.244" data-track-index="12" style="z-index: 6" data-width="1080" data-height="960"></div>
+        <!-- "thanks to this free GitHub repo" -->
+        <div id="s07" class="top" data-composition-id="s07" data-composition-src="compositions/s07.html" data-start="3.514" data-duration="1.936" data-track-index="1" data-width="1080" data-height="960"></div>
+        <!-- Cut 1 (5.38): "It's called Agent Reach", the name mid-frame over a hidden face -->
+        <div id="s08" class="top" data-composition-id="s08" data-composition-src="compositions/s08.html" data-start="5.45" data-duration="1.137" data-track-index="3" data-width="1080" data-height="960"></div>
+        <!-- "and it gives Claude a built-in scraper to read sites" -->
+        <div id="s09" class="top" data-composition-id="s09" data-composition-src="compositions/s09.html" data-start="6.587" data-duration="2.981" data-track-index="1" data-width="1080" data-height="960"></div>
+        <!-- "that would normally be blocked" -->
+        <div id="s10" class="top" data-composition-id="s10" data-composition-src="compositions/s10.html" data-start="9.578" data-duration="1.421" data-track-index="3" data-width="1080" data-height="960"></div>
+        <!-- "without having to pay for tools like Apify" (mid-frame from 12.25, over cut 2 at 12.87) -->
+        <div id="s11" class="top" data-composition-id="s11" data-composition-src="compositions/s11.html" data-start="10.999" data-duration="2.201" data-track-index="1" data-width="1080" data-height="960"></div>
+        <!-- "Why this matters is that most people build things nobody wants" -->
+        <div id="s12" class="top" data-composition-id="s12" data-composition-src="compositions/s12.html" data-start="13.2" data-duration="3.322" data-track-index="3" data-width="1080" data-height="960"></div>
+        <!-- "because they just guess" -->
+        <div id="s13" class="top" data-composition-id="s13" data-composition-src="compositions/s13.html" data-start="16.522" data-duration="1.278" data-track-index="1" data-width="1080" data-height="960"></div>
+        <!-- "But now Claude can read what your customers are actually saying" -->
+        <div id="s14" class="top" data-composition-id="s14" data-composition-src="compositions/s14.html" data-start="17.8" data-duration="2.911" data-track-index="3" data-width="1080" data-height="960"></div>
+        <!-- "Comment REACH and I'll send you over the GitHub link" (revealed by s15's wipe at 24.56) -->
+        <div id="s16" class="top" data-composition-id="s16" data-composition-src="compositions/s16.html" data-start="23.194" data-duration="5.862" data-track-index="1" data-width="1080" data-height="960"
+             data-variable-values='{"keyword": "REACH", "user": "tara.fixes", "creator": "jono.catliff", "message": "Here’s the Agent Reach repo, as promised:", "link": "Agent Reach on GitHub|jonocatliff.com/reach|assets/images/reel-reach.jpg", "reel": "assets/images/reel-reach.jpg"}'></div>
+      </div>
+
+      <!-- FACE -->
+      <div id="face" class="fm-frame" data-focus="53 30">
+        <div class="fm-cam"><div class="fm-shake">
+          <video id="aroll" class="clip" poster="assets/aroll-first.jpg" src="assets/a-roll.mp4" data-start="0" data-duration="25.7" data-track-index="2" data-has-audio="true" playsinline></video>
+          <img id="aroll-poster" class="clip" src="assets/aroll-first.jpg" alt="" data-start="0" data-duration="0.22" data-track-index="9" />
+          <img id="aroll-last" class="clip" src="assets/aroll-last.jpg" alt="" data-start="25.66" data-duration="3.396" data-track-index="10" />
+        </div></div>
+      </div>
+
+      <!-- FULL FRAME over the face: "when they're being brutally honest on these platforms" (21.00-24.95), covers cut 3 (24.31) -->
+      <div id="s15" class="full" data-composition-id="s15" data-composition-src="compositions/s15.html" data-start="20.662" data-duration="3.193" data-track-index="11" style="z-index: 60" data-width="1080" data-height="1920"></div>
+
+      <!-- CAPTIONS -->
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="25.666" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 100"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      var tl = window.__timelines["main"];
+
+      // ---------- Layouts: split home base; board = the graphic mid-frame over a hidden face (covers cuts 1 and 2) ----------
+      Layout.define("board", { regions: {
+        graphic: { x: 0, y: 480, w: 1080, h: 960, fit: "contain", scale: 1.0, z: 3 },
+        face: { x: 0, y: 960, w: 1080, h: 960, z: 2, opacity: 0, zoom: 1.08 },
+        caption: { y: 1580 }
+      } });
+      // under the full-frame posts host: face hidden, captions low, below the Claude summary card
+      Layout.define("posts", { regions: {
+        graphic: { x: 0, y: 0, w: 1080, h: 960, fit: "contain", scale: 1.0, z: 1 },
+        face: { x: 0, y: 960, w: 1080, h: 960, z: 2, opacity: 0 },
+        caption: { y: 1700 }
+      } });
+      Layout.define("cta-end", { regions: {
+        graphic: { x: 0, y: 0, w: 1080, h: 1920, fit: "contain", scale: 1.4, z: 1 },
+        caption: { y: 953.2 }
+      } });
+      Layout.set("split");
+      Layout.cut(tl, 5.45, "board");                                // cut 1 (5.397, exact frame): the repo name mid-frame
+      Layout.to(tl, 5.617, "split", { duration: 0.45 });
+      Layout.to(tl, 12.293, "board", { duration: 0.32 });           // Apify's plans take the frame before cut 2 (12.87)
+      Layout.to(tl, 14.182, "split", { duration: 0.45 });             // after cut 2 (13.037): s12 landed on the cut frame mid-frame
+      Layout.cut(tl, 17.8, "big-graphic", { regions: { graphic: { scale: 1.0 } } });  // cut 3 (16.877, exact frame): Claude reads, more room
+      Layout.cut(tl, 20.87, "posts");                              // fully under the posts host
+      Layout.cut(tl, 23.376, "split");                              // still under the host; the wipe reveals it
+      Layout.to(tl, 25.566, "cta-end", { duration: 0.5 });          // after "link": the CTA settles mid-frame
+
+      // ---------- Face moves: silent, gentle, never on a graphic's moment ----------
+      FaceMoves.kenBurns(tl, "#face", 0, { from: 1.0, to: 1.06, start: "top-left", duration: 3.4 });
+      FaceMoves.drift(tl, "#face", 6.972, { dir: "right", scale: 1.06, duration: 4.6 });
+      FaceMoves.drift(tl, "#face", 15.232, { dir: "left", scale: 1.06, duration: 2.6 });
+      FaceMoves.kenBurns(tl, "#face", 18.41, { from: 1.0, to: 1.06, start: "top-right", duration: 3.0 });
+      FaceMoves.kenBurns(tl, "#face", 23.674, { from: 1.0, to: 1.05, start: "top-left", duration: 1.6 });
+
+      // ---------- Hosts ----------
+      tl.fromTo("#s15", { yPercent: 100 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 20.662);   // wipes in over the face
+      tl.to("#s15", { yPercent: -100, duration: 0.38, ease: "power3.in" }, 23.572);                       // wipes out, never a fade
+    </script>
+  </body>
+</html>

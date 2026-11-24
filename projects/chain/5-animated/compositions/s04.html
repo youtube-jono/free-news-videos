@@ -1,0 +1,44 @@
+<template>
+  <!-- s04: hook 4 (black): X on 'X', X's real API prices (docs.x.com/x-api/getting-started/pricing: Posts: Read $0.005, User: Read $0.010) -->
+  <style>
+    #s04 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s04 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s04 .bg { position: absolute; inset: 0; }
+    #s04 svg { display: block; flex: none; }
+    #s04 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s04 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s04 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s04 .bg { background: #000; }
+    #s04 .logo { position: absolute; left: 470px; top: 286px; width: 140px; height: 140px; }
+    #s04 .card { position: absolute; left: 70px; top: 470px; width: 940px; height: 430px; border-radius: 30px; border: 2px solid #2f3336; background: #000; padding: 38px 44px; color: #e7e9ea; }
+    #s04 .hd { font: 700 40px/1 "Inter"; }
+    #s04 .hd small { font: 400 32px/1 "Inter"; color: #71767b; margin-left: 12px; }
+    #s04 .row { display: flex; justify-content: space-between; align-items: baseline; height: 140px; padding-top: 44px; border-bottom: 2px solid #2f3336; font: 500 44px/1 "Inter"; }
+    #s04 .row b { font: 800 64px/1 "Inter"; color: #fff; }
+    #s04 .row b small { font: 400 32px/1 "Inter"; color: #71767b; }
+
+  </style>
+  <div id="s04" data-composition-id="s04" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <img class="logo" src="assets/images/x-white.svg" alt="">
+      <div class="card">
+        <div class="hd">X API<small>pay-per-use</small></div>
+        <div class="row"><span>Posts: Read</span><b>$0.005<small> / post</small></b></div>
+        <div class="row" style="border:0"><span>User: Read</span><b>$0.010<small> / user</small></b></div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s04 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".logo", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power3.out" }, 0);
+      tl.fromTo(id + ".card", { y: 60, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 0.029);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,164 @@
+{
+ "source": "/Users/jonocatliff/Documents/Claude Code/free-news-videos/projects/chain/raw.mp4",
+ "raw_length": 123.0,
+ "transcriber": "WhisperX small.en + wav2vec2 alignment",
+ "cut_length": 25.69,
+ "cuts": 4,
+ "removed_count": 6,
+ "settings": {
+  "max_pause": 0.35,
+  "air": 0.12,
+  "lufs": -14.0,
+  "crossfade": 0.012,
+  "silence_threshold_db": -50.5
+ },
+ "kept": [
+  {
+   "start": 5.0333,
+   "end": 10.4833,
+   "length": 5.45,
+   "text": "so you never have to pay for X, LinkedIn, or Reddit scraping again, thanks to this freaking hub repo."
+  },
+  {
+   "start": 38.5833,
+   "end": 46.3333,
+   "length": 7.75,
+   "text": "it's called AgentReach, and it gives Claude a built-in scraper to read sites that would normally be blocked without having to pay for tools like Apify."
+  },
+  {
+   "start": 72.4,
+   "end": 77.0,
+   "length": 4.6,
+   "text": "why this matters is that most people build things nobody wants because they just guess."
+  },
+  {
+   "start": 79.3333,
+   "end": 85.105,
+   "length": 5.77,
+   "text": "but now, Cloud can read what your customers are actually saying when they're being brutally honest on these platforms."
+  },
+  {
+   "start": 115.7667,
+   "end": 117.8833,
+   "length": 2.12,
+   "text": "Come and reach and I'll send you over the GitHub link."
+  }
+ ],
+ "removed": [
+  {
+   "start": 0.0,
+   "end": 5.033,
+   "length": 5.03,
+   "reason": "start trim: everything before the first good line",
+   "text": "So you never,"
+  },
+  {
+   "start": 10.483,
+   "end": 38.583,
+   "length": 28.1,
+   "reason": "false start + retake (said again at 0:43.47, that take kept)",
+   "text": "It's called Agent Research. It's called Agent Reach, and it gives your AI free built-in scrapers to read any site that would normally- it's called Agent Reach, and it gives, it's called Agent Reach, and it gives Claude It's called AgentReach, and it gives Claude a built-in scraper to read- it's called AgentReach, and it gives Claude a built-in scraper to read sites that would normally be-"
+  },
+  {
+   "start": 46.333,
+   "end": 72.4,
+   "length": 26.07,
+   "reason": "false start + retake (said again at 1:23.25, that take kept)",
+   "text": "Most people building things Most people build things that nobody wants because they guess. Now, Cloud can read exactly what your customers are saying when they're being brutally honest. Why this matters is that most people build things that nobody- why this really matters is because most people end up building- why this really matters is that most people spend years building things that nobody wants just-"
+  },
+  {
+   "start": 77.0,
+   "end": 79.333,
+   "length": 2.33,
+   "reason": "false start",
+   "text": "But now, Cloud can read Now,"
+  },
+  {
+   "start": 84.05,
+   "end": 115.767,
+   "length": 31.72,
+   "reason": "false start + retake (said again at 1:57.45, that take kept)",
+   "text": "Come and reach and I'll send you over the link to get cert. Come and reach and I'll send you over the link to grab the GitHub- Come and reach and I'll send you over the GitHub link."
+  },
+  {
+   "start": 117.883,
+   "end": 123.0,
+   "length": 5.12,
+   "reason": "end trim: everything after the last good line",
+   "text": "These three GitHub repos-"
+  }
+ ],
+ "compare": {
+  "reference": "/Users/jonocatliff/Documents/Personal Workspace/edits/2026-11-23-shorts/Short 11 - Agent Reach.clips.json",
+  "reference_ranges": [
+   [
+    5.08,
+    10.46
+   ],
+   [
+    38.73,
+    46.14
+   ],
+   [
+    73.14,
+    84.58
+   ],
+   [
+    115.82,
+    117.6
+   ]
+  ],
+  "reference_length": 26.01,
+  "cut_length": 24.63,
+  "shared_seconds": 23.15,
+  "only_in_cut": 1.49,
+  "only_in_reference": 2.86
+ },
+ "cut_lufs": -14.17,
+ "cut_file_length": 25.7,
+ "check": {
+  "match": 0.914,
+  "differences": [
+   {
+    "op": "replace",
+    "expected": "freaking hub",
+    "heard": "free github"
+   },
+   {
+    "op": "delete",
+    "expected": "what makes it special is",
+    "heard": ""
+   },
+   {
+    "op": "replace",
+    "expected": "agentreach",
+    "heard": "agent reach"
+   },
+   {
+    "op": "replace",
+    "expected": "cloud",
+    "heard": "claude"
+   },
+   {
+    "op": "replace",
+    "expected": "platforms",
+    "heard": "plots"
+   }
+  ],
+  "doubled": [],
+  "problems": [
+   [
+    1,
+    "end",
+    "clipped"
+   ],
+   [
+    1,
+    "start",
+    "clipped"
+   ]
+  ],
+  "transcript": "So you never have to pay for X, LinkedIn, or Reddit scraping again thanks to this free GitHub repo. It's called Agent Reach, and it gives Claude a built-in scraper to read sites that would normally be blocked without having to pay for tools like Apify. Why this matters is that most people build things nobody wants because they just guess. But now, Claude can read what your customers are actually saying when they're being brutally honest on these plots. Come and reach, and I'll send you over the GitHub link.",
+  "round": 1
+ }
+}

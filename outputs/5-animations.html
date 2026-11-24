@@ -129,13 +129,6 @@ details.card[open] summary{margin-bottom:14px}
 @media(max-width:860px){.vs,.vs.wide{grid-template-columns:1fr}.steps li{grid-template-columns:36px 1fr}}
 </style></head><body><main class="wrap">
 <div class="view-head" style="display:block"><div class="kicker">Step 5 · Animations</div><h1>Point at the <span class="hl">key word</span></h1>
-<p>Added a hand-drawn circle, a card hover and a yellow highlight, each on its key word.<br>Movement on the word tells the eye where to look.</p></div>
-<div class="vs wide"><div class="card"><div class="lab good">The video</div><div class="phone"><video src="media/animations-9x16.mp4" poster="media/anim-highlight.jpg" controls playsinline preload="metadata"></video></div></div>
-<div class="card"><h2>The three moves</h2><div class="stills"><figure><img src="media/anim-circle.jpg" alt="circle frame"><figcaption>circle</figcaption></figure><figure><img src="media/anim-hover.jpg" alt="hover frame"><figcaption>hover</figcaption></figure><figure><img src="media/anim-highlight.jpg" alt="highlight frame"><figcaption>highlight</figcaption></figure></div>
-<p class="small" style="margin-top:14px">Circle on "longest name" at 8.9 s, hover on "replaces" at 11.3 s, highlight on "Adobe After Effects" at 12.4 s.</p></div></div>
-<details class="card" style="margin-top:24px"><summary>How it's built</summary><ul>
-<li>One card on the top half, your face below, a 14.6 s slice of the short.</li>
-<li>Each move starts on the exact word, read from the transcript timings.</li>
-<li>One move at a time, sharp ease-outs, no bounce (the Prompt Motion style).</li>
-<li>Rebuild: <span class="var">python3 projects/animations/build.py</span>, then render.</li></ul></details>
+<p>Added a circle, a hover and a highlight, each landing on its key word.<br>Movement on the word tells the eye where to look.</p></div>
+<div class="vs"><div class="card"><div class="lab bad">Step 4 · after</div><div class="phone"><video src="media/chain-4-after.mp4#t=1" controls playsinline preload="auto"></video></div></div><div class="card"><div class="lab good">Step 5 · animated</div><div class="phone"><video src="media/chain-5-animated.mp4#t=1" controls playsinline preload="auto"></video></div></div></div><details class="card" style="margin-top:24px"><summary>The moves, each on its word</summary><ul><li>Circle: red rings land round Apify's paid plans on "pay", then a strike through them on "Apify".</li><li>Hover: the "No market need" row lifts out of the chart on "nobody wants" while the rest dims.</li><li>Highlight: yellow markers on "zero API fees", "No market need", "actually saying" and the honest posts.</li><li>Plus the stamps (BLOCKED, JUST GUESSING), glides between layouts and punchier captions.</li></ul></details>
 </main><script>document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const l=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent=l,1400)}));</script></body></html>

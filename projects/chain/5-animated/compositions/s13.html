@@ -1,0 +1,41 @@
+<template>
+  <!-- s13: 'because they just guess': three guessed features on sticky notes, 'JUST GUESSING' stamp on 'guess' (16.67) -->
+  <style>
+    #s13 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s13 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s13 .bg { position: absolute; inset: 0; }
+    #s13 svg { display: block; flex: none; }
+    #s13 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s13 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s13 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s13 .bg { background: #fff6d6; }
+    #s13 h3 { position: absolute; left: 0; right: 0; top: 90px; text-align: center; font: 800 64px/1.1 "Inter"; color: #1b1b1b; letter-spacing: -0.03em; }
+    #s13 .note { position: absolute; width: 380px; height: 250px; border-radius: 10px; background: #ffe45c; box-shadow: 0 22px 44px rgba(90,70,0,0.2); display: flex; align-items: center; justify-content: center; text-align: center; font: 800 60px/1.1 "Bricolage Grotesque", "Inter"; color: #3b2f00; padding: 20px; }
+    #s13 .stamp { position: absolute; left: 120px; top: 745px; width: 840px; height: 160px; border: 12px solid var(--danger); border-radius: 26px; color: var(--danger); display: flex; align-items: center; justify-content: center; font: 400 112px/1 "Anton"; letter-spacing: 0.03em; white-space: nowrap; background: rgba(255,246,214,0.94); }
+
+  </style>
+  <div id="s13" data-composition-id="s13" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <h3>What do customers want?</h3>
+      <div class="note n1" style="left:60px;top:215px;transform:rotate(-5deg)">AI chatbot?</div>
+      <div class="note n2" style="left:640px;top:205px;transform:rotate(4deg);background:#ffd0e0">Dark mode?</div>
+      <div class="note n3" style="left:350px;top:445px;transform:rotate(-2deg);background:#c9e7ff">Cheaper plan?</div>
+      <div class="stamp">JUST GUESSING</div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s13 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + "h3", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "power3.out" }, 0);
+      tl.fromTo(id + ".note", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.4)", stagger: 0.16 }, 0.082);
+      tl.set(id + ".stamp", { opacity: 0, scale: 1.8 }, 0);
+      tl.to(id + ".stamp", { opacity: 1, scale: 1, duration: 0.16, ease: "power3.in" }, 0.544);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s13"] = tl;
+    })();
+  </script>
+</template>

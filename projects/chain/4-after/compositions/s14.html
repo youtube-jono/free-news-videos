@@ -1,0 +1,69 @@
+<template>
+  <!-- s14: 'But now Claude can read what your customers are actually saying': the question typed, Agent Reach reads r/smallbusiness and X (18.24), Claude's reply streams on 'customers' (19.11), marker on 'actually saying' (20.0) -->
+  <style>
+    #s14 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s14 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s14 .bg { position: absolute; inset: 0; }
+    #s14 svg { display: block; flex: none; }
+    #s14 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s14 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s14 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s14 .bg { background: var(--cl-page); }
+    #s14 .hd { position: absolute; left: 60px; top: 50px; display: flex; align-items: center; gap: 18px; font: 600 44px/1 "Source Serif 4", serif; color: var(--cl-ink); }
+    #s14 .hd img { width: 60px; height: 60px; }
+    #s14 .bub { position: absolute; right: 60px; top: 150px; max-width: 860px; padding: 28px 34px; border-radius: 28px; background: var(--cl-bubble); font: 500 40px/1.3 "Inter"; color: var(--cl-ink); }
+    #s14 .tool { position: absolute; left: 60px; width: 960px; height: 96px; border-radius: 20px; border: 2px solid var(--cl-line); background: #fff; display: flex; align-items: center; gap: 20px; padding: 0 26px; font: 600 36px/1 "Inter"; color: var(--cl-ink); }
+    #s14 .tool img { width: 50px; height: 50px; }
+    #s14 .tool small { margin-left: auto; font: 500 32px/1 "Inter"; color: var(--cl-grey); }
+    #s14 .tool .ok { width: 46px; height: 46px; border-radius: 50%; background: var(--success); color: #fff; display: flex; align-items: center; justify-content: center; }
+    #s14 .tool .ok svg { width: 28px; height: 28px; }
+    #s14 .spark { position: absolute; left: 60px; top: 560px; width: 64px; height: 64px; }
+    #s14 .rep { position: absolute; left: 150px; top: 560px; width: 870px; font: 500 48px/1.25 "Source Serif 4", serif; color: var(--cl-ink); }
+    #s14 .rep .mk { color: var(--cl-ink); }
+    #s14 .ln { position: absolute; left: 150px; height: 26px; border-radius: 13px; background: #e6e3d9; transform-origin: 0 50%; }
+
+  </style>
+  <div id="s14" data-composition-id="s14" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="hd"><img src="assets/logos/claude.svg" alt="">Claude</div>
+      <div class="bub"><span class="ty">What do customers hate about invoicing apps?</span></div>
+      <div class="tool t1" style="top:330px"><img src="assets/logos/reddit.svg" alt="">Reading r/smallbusiness<small>120 comments</small><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+      <div class="tool t2" style="top:440px"><img src="assets/logos/x.svg" alt="">Searching posts on X<small></small><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+      <img class="spark" src="assets/logos/claude.svg" alt="">
+      <div class="rep">Here's what your customers are<br><span class="mk mk3">actually saying:</span></div>
+      <div class="ln l1" style="top:735px;width:820px"></div>
+      <div class="ln l2" style="top:785px;width:700px"></div>
+      <div class="ln l3" style="top:835px;width:760px"></div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s14 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".cam", { y: 40, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0);
+      var ty = new SplitText(id + ".ty", { type: "chars" });
+      tl.set(ty.chars, { opacity: 0 }, 0);
+      tl.to(ty.chars, { opacity: 1, duration: 0.01, stagger: 0.6 / ty.chars.length }, 0.162);
+      tl.fromTo(id + ".bub", { scale: 0.96 }, { scale: 1, duration: 0.2, ease: "power3.out", transformOrigin: "100% 50%" }, 0.732);
+      tl.set(id + ".tool", { opacity: 0, y: 24 }, 0);
+      tl.set(id + ".tool .ok", { scale: 0 }, 0);
+      tl.to(id + ".t1", { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 0.903);
+      tl.to(id + ".t2", { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 1.253);
+      tl.to(id + ".tool .ok", { scale: 1, duration: 0.16, ease: "back.out(1.4)", stagger: 0.3 }, 1.303);
+      tl.set(id + ".spark", { opacity: 0 }, 0);
+      tl.to(id + ".spark", { opacity: 1, duration: 0.15 }, 1.494);
+      tl.to(id + ".spark", { rotation: 180, duration: 1.4, ease: "sine.inOut" }, 1.494);
+      var rp = new SplitText(id + ".rep", { type: "words" });
+      tl.set(rp.words, { opacity: 0 }, 0);
+      tl.to(rp.words, { opacity: 1, duration: 0.08, stagger: 0.09 }, 1.523);
+      tl.to(id + ".mk3", { backgroundSize: "100% 100%", duration: 0.32, ease: "power2.inOut" }, 2.157);
+      tl.set(id + ".ln", { scaleX: 0 }, 0);
+      tl.to(id + ".ln", { scaleX: 1, duration: 0.3, ease: "power2.out", stagger: 0.12 }, 2.363);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s14"] = tl;
+    })();
+  </script>
+</template>

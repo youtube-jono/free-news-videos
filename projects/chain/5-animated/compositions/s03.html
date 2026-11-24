@@ -1,0 +1,36 @@
+<template>
+  <!-- s03: hook 3 (blue): the $199/mo bill counts down to $0 on 'pay' (0.96) -->
+  <style>
+    #s03 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s03 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s03 .bg { position: absolute; inset: 0; }
+    #s03 svg { display: block; flex: none; }
+    #s03 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s03 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s03 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s03 .bg { background: radial-gradient(110% 90% at 50% 62%, #5a87ff 0%, #3b6ffd 45%, #2453e6 100%); }
+    #s03 .num { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font: 400 470px/1 "Anton"; color: #fff; letter-spacing: -0.01em; text-shadow: 0 30px 70px rgba(3,30,120,0.35); }
+    #s03 .num small { font-size: 150px; opacity: 0.85; }
+
+  </style>
+  <div id="s03" data-composition-id="s03" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="num"><span class="v">$199</span><small>/mo</small></div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s03 ";
+      var tl = gsap.timeline({ paused: true });
+      var v = document.querySelector(id + ".v"), c = { n: 199 };
+      tl.to(c, { n: 0, duration: 0.2, ease: "power2.in", onUpdate: function () { v.textContent = "$" + Math.round(c.n); } }, 0);
+      tl.fromTo(id + ".num", { scale: 1.0 }, { scale: 1.12, duration: 0.12, ease: "power2.out" }, 0.172);
+      tl.to(id + ".num", { scale: 1.06, duration: 0.2, ease: "power2.out" }, 0.222);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

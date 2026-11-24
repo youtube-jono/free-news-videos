@@ -1,0 +1,46 @@
+<template>
+  <!-- s01: hook 1 (light): real prices per 1,000 reads: X API post reads $0.005 each (docs.x.com), Apify LinkedIn jobs scraper $1.00/1,000 (practicaltools), Apify Reddit Scraper Lite from $3.40/1,000 (trudax) -->
+  <style>
+    #s01 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s01 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s01 .bg { position: absolute; inset: 0; }
+    #s01 svg { display: block; flex: none; }
+    #s01 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s01 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s01 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s01 .bg { background: #eef0f4; }
+    #s01 .card { position: absolute; left: 70px; top: 290px; width: 940px; height: 620px; border-radius: 34px; background: #fff; box-shadow: 0 30px 70px rgba(17,18,20,0.14); padding: 44px 50px; }
+    #s01 .hd { font: 700 38px/1 "Inter"; color: #63666e; letter-spacing: -0.01em; margin-bottom: 14px; }
+    #s01 .row { display: flex; justify-content: space-between; align-items: center; height: 118px; border-bottom: 2px solid #eceef2; }
+    #s01 .row img { width: 52px; height: 52px; margin-right: 22px; }
+    #s01 .row .l { display: flex; align-items: center; font: 700 42px/1.05 "Inter"; color: #1b1b1b; }
+    #s01 .row .l small { display: block; font: 500 30px/1.2 "Inter"; color: #7a7d85; margin-top: 6px; }
+    #s01 .row b { font: 800 60px/1 "Inter"; color: var(--danger); letter-spacing: -0.03em; }
+    #s01 .ft { margin-top: 34px; font: 800 46px/1 "Inter"; color: #1b1b1b; }
+
+  </style>
+  <div id="s01" data-composition-id="s01" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="card">
+        <div class="hd">What scraping costs &middot; per 1,000 reads</div>
+        <div class="row"><span class="l"><img src="assets/logos/x.svg" alt=""><span>X API<small>1,000 post reads</small></span></span><b>$5.00</b></div>
+        <div class="row"><span class="l"><img src="assets/logos/linkedin.svg" alt=""><span>LinkedIn jobs scraper<small>1,000 jobs, on Apify</small></span></span><b>$1.00</b></div>
+        <div class="row"><span class="l"><img src="assets/logos/reddit.svg" alt=""><span>Reddit scraper<small>1,000 results, on Apify</small></span></span><b>$3.40</b></div>
+        <div class="ft">Every read is billed.</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s01 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".card", { scale: 1.06, y: 30 }, { scale: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0);
+      tl.fromTo(id + ".row b", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power3.out", stagger: 0.05, transformOrigin: "100% 50%" }, 0.144);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Builds outputs/3-cut.html: the raw take and Claude's cut side by side, the
-raw sound wave with every removed part shaded, the numbers, and the cut list.
+"""Step 1 page, outputs/1-cut.html: the raw take and Claude's cut side by side, the
+raw sound wave with every removed part shaded, the Gemini review, the Premiere download.
 
-usage: python3 code/build_cut_page.py [projects/raw-cut]
-Reads <project>/cuts.json, raw.mp4 and cut.mp4 (from code/cut_raw.py) and
-review.json (from code/review_cuts.py). Writes outputs/3-cut.html,
-outputs/media/{raw-take,cut-take}.mp4, waveform.png and cut-premiere.xml.
+usage: python3 code/build_cut_page.py [projects/chain]
+Reads <project>/cuts.json and raw.mp4 (from code/cut_raw.py), review.json (from
+code/review_cuts.py) and outputs/media/chain-1-cut.mp4 (the cut at -14 LUFS, made by
+projects/chain/build.py cut). Writes outputs/1-cut.html and outputs/media/chain-raw.mp4,
+chain-waveform.png, chain-cut-premiere.xml and review.json.
 """
 import html
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -42,7 +44,7 @@ EXTRA = """
 tr.kept td{color:var(--ink)} tr.gone td.words{color:var(--muted-soft);text-decoration:line-through;text-decoration-color:var(--accent-line)}
 td.words{font-size:14px;max-width:520px}
 .joins{list-style:none;margin:0;padding:0}
-.joins li{display:grid;grid-template-columns:130px 120px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.joins li{display:grid;grid-template-columns:130px 200px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
 .joins li:first-child{border-top:0}
 .joins .num{white-space:nowrap}.joins .pill{justify-self:start}
 .prem .btn{text-decoration:none}
@@ -114,6 +116,10 @@ def cut_list(cuts: dict) -> str:
     check = cuts.get("check", {})
     note = (f"Checked by re-transcribing the cut: {len(check.get('problems', []))} clipped or doubled "
             f"words at the joins, {check.get('round', 1)} render round(s).") if check else ""
+    cmp = cuts.get("compare")
+    if cmp:
+        note += (f" A human editor's cut of the same take runs {cmp['reference_length']:.1f} s;"
+                 f" {cmp['shared_seconds']:.1f} s of it is the same footage as this cut.")
     return f"""<details class="card" style="margin-top:24px"><summary>The cut list ({cuts['removed_count']} cuts)</summary>
 <div class="table-scroll"><table><thead><tr><th>Raw time</th><th>Length</th><th></th><th>Why</th><th>Words</th></tr></thead>
 <tbody>{body}</tbody></table></div>
@@ -125,7 +131,7 @@ def review_card(project: Path) -> str:
     path = project / "review.json"
     if not path.exists():
         return ""
-    rv = json.loads(path.read_text())
+    rv = fix_text(project, json.loads(path.read_text()))
     rows = []
     for j in rv["joins"]:
         last = j.get("second") or j["first"]
@@ -147,25 +153,37 @@ def review_card(project: Path) -> str:
 
 def premiere_card() -> str:
     return """<div class="card prem"><div><h2 style="margin:0">Open in Premiere</h2>
-<p>In Premiere: File, Import, pick cut-premiere.xml. Every cut sits on the raw file, so you can still slide it.</p></div>
-<a class="btn primary" href="media/cut-premiere.xml" download>Download cut-premiere.xml</a></div>"""
+<p>In Premiere: File, Import, pick chain-cut-premiere.xml. Every cut sits on the raw file, so you can still slide it.</p></div>
+<a class="btn primary" href="media/chain-cut-premiere.xml" download>Download chain-cut-premiere.xml</a></div>"""
+
+
+def fix_text(project: Path, data):
+    """Misheard names fixed for display (<project>/fixes.json: {"heard": "said"})."""
+    path = project / "fixes.json"
+    if not path.exists():
+        return data
+    text = json.dumps(data)
+    for wrong, right in json.loads(path.read_text()).items():
+        text = text.replace(wrong, right)
+    return json.loads(text)
 
 
 def build(project: Path) -> Path:
-    cuts = json.loads((project / "cuts.json").read_text())
+    cuts = fix_text(project, json.loads((project / "cuts.json").read_text()))
     MEDIA.mkdir(parents=True, exist_ok=True)
-    web_copy(project / "raw.mp4", MEDIA / "raw-take.mp4")
-    web_copy(project / "cut.mp4", MEDIA / "cut-take.mp4")
+    web_copy(project / "raw.mp4", MEDIA / "chain-raw.mp4")
+    if (project / "review.json").exists():
+        shutil.copy(project / "review.json", MEDIA / "review.json")
     raw_len, cut_len = cuts["raw_length"], cuts["cut_length"]
-    waveform(project / "raw.mp4", cuts["removed"], raw_len, MEDIA / "waveform.png")
-    premiere_xml.build(project, MEDIA / "cut-premiere.xml")
+    waveform(project / "raw.mp4", cuts["removed"], raw_len, MEDIA / "chain-waveform.png")
+    premiere_xml.build(project, MEDIA / "chain-cut-premiere.xml")
     ticks = "".join(f"<span>{clock(raw_len * i / 6)}</span>" for i in range(7))
     body = f"""<div class="card">
 <div class="duo">
-<div><div class="lab bad">Raw take · {clock(raw_len)}</div><video src="media/raw-take.mp4" controls playsinline preload="auto"></video></div>
-<div><div class="lab good">Claude's cut · {clock(cut_len)}</div><video src="media/cut-take.mp4" controls playsinline preload="auto"></video></div>
+<div><div class="lab bad">Raw take · {clock(raw_len)}</div><video src="media/chain-raw.mp4" controls playsinline preload="auto"></video></div>
+<div><div class="lab good">Claude's cut · {clock(cut_len)}</div><video src="media/chain-1-cut.mp4" controls playsinline preload="auto"></video></div>
 </div>
-<div class="wave"><img src="media/waveform.png" alt="Sound wave of the raw take with the removed parts shaded">
+<div class="wave"><img src="media/chain-waveform.png" alt="Sound wave of the raw take with the removed parts shaded">
 <div class="scale">{ticks}</div>
 <div class="key"><span><i style="background:#3a3935"></i>Kept</span><span><i style="background:#c96442"></i>Cut: retakes, false starts, dead air</span></div></div>
 <div class="nums">
@@ -176,14 +194,14 @@ def build(project: Path) -> Path:
 {review_card(project)}
 {premiere_card()}
 {cut_list(cuts)}"""
-    out = OUT / "3-cut.html"
-    html_page = page("Raw take cut", "Step 3 · Cut", 'Cut, checked, in <span class="hl">Premiere</span>',
-                     f"{cuts.get('transcriber', 'Whisper').split()[0]} timed every word, Claude cut the retakes and dead air, Gemini listened to every join.",
+    out = OUT / "1-cut.html"
+    html_page = page("Raw take cut", "Step 1 · Install + cut", 'Cut, checked, in <span class="hl">Premiere</span>',
+                     f"Installed HyperFrames. {cuts.get('transcriber', 'Whisper').split()[0]} timed every word, Claude cut the retakes, Gemini listened to every join.",
                      f"{spoken_length(raw_len)} became {spoken_length(cut_len)}, and it opens in Premiere so you keep control.", body)
     out.write_text(html_page.replace("</style>", EXTRA + "</style>", 1))
     return out
 
 
 if __name__ == "__main__":
-    proj = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "projects" / "raw-cut"
+    proj = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "projects" / "chain"
     print(build(proj.resolve()))

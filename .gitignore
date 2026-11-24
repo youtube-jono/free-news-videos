@@ -16,3 +16,9 @@ library/prompt-motion/state.tmp
 
 # Mixkit music bed: rebuilt by projects/animations/build.py --sound, not redistributed
 projects/sound/assets/music-bed.mp3
+
+# The chain: copied assets, step projects' assets and work files are rebuilt by projects/chain/build.py
+projects/chain/_assets/
+projects/chain/*/assets/
+projects/chain/.work/
+projects/chain/sound-cues.json

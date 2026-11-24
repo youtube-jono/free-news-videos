@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the cut as a Premiere Pro sequence (FCP 7 XML).
 
-usage: .venv/bin/python code/premiere_xml.py [projects/raw-cut] [--out outputs/media/cut-premiere.xml]
+usage: .venv/bin/python code/premiere_xml.py [projects/chain] [--out outputs/media/chain-cut-premiere.xml]
 
 Every kept range in cuts.json becomes one clip on V1 and A1, back to back,
 pointing at the raw file itself (nothing re-encoded), so every cut can still
@@ -110,10 +110,10 @@ def build(project: Path, out: Path) -> Path:
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    dst = ROOT / "outputs" / "media" / "cut-premiere.xml"
+    dst = ROOT / "outputs" / "media" / "chain-cut-premiere.xml"
     if "--out" in args:
         i = args.index("--out")
         dst = Path(args[i + 1])
         del args[i:i + 2]
-    proj = Path(args[0]) if args else ROOT / "projects" / "raw-cut"
+    proj = Path(args[0]) if args else ROOT / "projects" / "chain"
     print(build(proj.resolve(), dst.resolve()))

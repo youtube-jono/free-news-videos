@@ -129,13 +129,6 @@ details.card[open] summary{margin-bottom:14px}
 @media(max-width:860px){.vs,.vs.wide{grid-template-columns:1fr}.steps li{grid-template-columns:36px 1fr}}
 </style></head><body><main class="wrap">
 <div class="view-head" style="display:block"><div class="kicker">Step 6 · Sound + music</div><h1>Every graphic gets a <span class="hl">sound</span></h1>
-<p>Added a sound on the first frame of every graphic and a quiet music bed under your voice.<br>Sound makes each move land, and music keeps people watching.</p></div>
-<div class="vs wide"><div class="card"><div class="lab good">The video, with sound</div><div class="phone"><video src="media/sound-9x16.mp4" poster="media/anim-highlight.jpg" controls playsinline preload="metadata"></video></div></div>
-<div class="card"><h2>The tracks</h2><img class="strip" src="media/sound-tracks.svg" alt="Track strip: graphics, SFX, music bed, voice">
-<p class="muted" style="margin-top:14px">Music here is from the library. On camera, Suno makes the track (free plan can't be monetized).</p></div></div>
-<details class="card" style="margin-top:24px"><summary>What's in the mix</summary><ul>
-<li>A pop when the card lands and a whoosh when it swaps, then a pen, a lift and a marker sound on each move.</li>
-<li>Music bed: "Lo-Fi 04" (Mixkit free license), about 19 dB under your voice.</li>
-<li>Whole mix normalised to about -14 LUFS, the level TikTok and YouTube play at.</li>
-<li>Rebuild: <span class="var">python3 projects/animations/build.py --sound</span>, render, then <span class="var">python3 code/sound_strip.py</span>.</li></ul></details>
+<p>Added a sound on the first frame of every graphic and a quiet music bed under the voice.<br>Sound makes each move land, and music keeps people watching.</p></div>
+<div class="vs"><div class="card"><div class="lab bad">Step 5 · animated</div><div class="phone"><video src="media/chain-5-animated.mp4#t=1" controls playsinline preload="auto"></video></div></div><div class="card"><div class="lab good">Step 6 · with sound</div><div class="phone"><video src="media/chain-6-sound.mp4#t=1" controls playsinline preload="auto"></video></div></div></div><div class="card" style="margin-top:24px"><p class="muted" style="margin:0">Music here is from the library. On camera, Suno makes the track (free plan can't be monetized).</p></div><details class="card" style="margin-top:24px"><summary>What's in the mix</summary><ul><li>34 effects, one on each graphic and move: whooshes, pops, a pen on the circle, a marker on each highlight, a slam on each stamp.</li><li>A quiet music bed about 19 dB under your voice, fading out at the end.</li><li>Same frames as step 5: only the sound is new. Whole mix at -14 LUFS, the level TikTok and YouTube play at.</li></ul></details>
 </main><script>document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const l=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent=l,1400)}));</script></body></html>

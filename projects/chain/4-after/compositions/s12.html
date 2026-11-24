@@ -1,0 +1,63 @@
+<template>
+  <!-- s12: 'most people build things nobody wants': CB Insights' real chart 'Top reasons startups fail' (2021, 111 post-mortems), all 12 rows; 'No market need 35%' marked level on 'nobody wants' -->
+  <style>
+    #s12 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s12 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s12 .bg { position: absolute; inset: 0; }
+    #s12 svg { display: block; flex: none; }
+    #s12 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s12 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s12 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s12 .bg { background: #eff2f6; }
+    #s12 .lg { position: absolute; left: 60px; top: 30px; font: 800 34px/1 "Inter"; color: #1c2a4b; letter-spacing: 0.02em; }
+    #s12 .lg span { font-weight: 500; }
+    #s12 h3 { position: absolute; left: 60px; top: 72px; font: 800 56px/1 "Inter"; color: #1c2a4b; letter-spacing: -0.02em; }
+    #s12 .rule { position: absolute; left: 60px; top: 144px; width: 70px; height: 5px; background: #a1287f; }
+    #s12 .axis { position: absolute; left: 600px; top: 166px; width: 2px; height: 656px; background: #7d8597; }
+    #s12 .r { position: absolute; left: 0; width: 1080px; height: 54px; }
+    #s12 .r .l { position: absolute; right: 500px; top: 0; height: 54px; display: flex; align-items: center; justify-content: flex-end; text-align: right; font: 700 26px/1.02 "Inter"; color: #1c2a4b; }
+    #s12 .r .b { position: absolute; left: 602px; top: 13px; height: 28px; background: #a1287f; transform-origin: 0 50%; }
+    #s12 .r .v { position: absolute; top: 0; height: 54px; display: flex; align-items: center; font: 800 31px/1 "Inter"; color: #a1287f; }
+    #s12 .r2 .l { font-size: 32px; }
+    #s12 .nt { position: absolute; left: 60px; top: 836px; font: 500 22px/1 "Inter"; color: #4a5368; }
+
+  </style>
+  <div id="s12" data-composition-id="s12" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="lg">CB<span>INSIGHTS</span></div>
+      <h3>Top reasons startups fail</h3>
+      <div class="rule"></div>
+      <div class="axis"></div>
+      <div class="r r1" style="top:168px"><div class="l">Ran out of cash/failed<br>to raise new capital</div><div class="b" style="width:380px"></div><div class="v" style="left:996px">38%</div></div>
+      <div class="r r2" style="top:222px"><div class="l"><span class="mk mkn">No market need</span></div><div class="b" style="width:350px"></div><div class="v" style="left:966px">35%</div></div>
+      <div class="r r3" style="top:276px"><div class="l">Got outcompeted</div><div class="b" style="width:200px"></div><div class="v" style="left:816px">20%</div></div>
+      <div class="r r4" style="top:330px"><div class="l">Flawed business model</div><div class="b" style="width:190px"></div><div class="v" style="left:806px">19%</div></div>
+      <div class="r r5" style="top:384px"><div class="l">Regulatory/legal<br>challenges</div><div class="b" style="width:180px"></div><div class="v" style="left:796px">18%</div></div>
+      <div class="r r6" style="top:438px"><div class="l">Pricing/cost issues</div><div class="b" style="width:150px"></div><div class="v" style="left:766px">15%</div></div>
+      <div class="r r7" style="top:492px"><div class="l">Not the right team</div><div class="b" style="width:140px"></div><div class="v" style="left:756px">14%</div></div>
+      <div class="r r8" style="top:546px"><div class="l">Product mistimed</div><div class="b" style="width:100px"></div><div class="v" style="left:716px">10%</div></div>
+      <div class="r r9" style="top:600px"><div class="l">Poor product</div><div class="b" style="width:80px"></div><div class="v" style="left:696px">8%</div></div>
+      <div class="r r10" style="top:654px"><div class="l">Disharmony among<br>team/investors</div><div class="b" style="width:70px"></div><div class="v" style="left:686px">7%</div></div>
+      <div class="r r11" style="top:708px"><div class="l">Pivot gone bad</div><div class="b" style="width:60px"></div><div class="v" style="left:676px">6%</div></div>
+      <div class="r r12" style="top:762px"><div class="l">Burned out/<br>lacked passion</div><div class="b" style="width:50px"></div><div class="v" style="left:666px">5%</div></div>
+      <div class="nt">Note: Based on an analysis of 111 startup post-mortems since 2018.</div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s12 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".cam", { y: 60, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0);
+      tl.fromTo(id + ".r .b", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out", stagger: 0.05 }, 1.059);
+      tl.fromTo(id + ".r .v", { opacity: 0 }, { opacity: 1, duration: 0.15, stagger: 0.05 }, 1.239);
+      tl.to(id + ".r:not(.r2)", { opacity: 0.3, duration: 0.25, ease: "power2.out" }, 2.627);
+      tl.to(id + ".mkn", { backgroundSize: "100% 100%", duration: 0.3, ease: "power2.inOut" }, 2.72);
+      tl.to(id + ".r2", { scale: 1.04, duration: 0.3, ease: "power2.out", transformOrigin: "55% 50%" }, 2.72);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s12"] = tl;
+    })();
+  </script>
+</template>

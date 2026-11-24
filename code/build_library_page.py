@@ -1,8 +1,8 @@
-"""Build outputs/2-library.html from library/prompt-motion/manifest.json.
+"""Build outputs/3-library.html from library/prompt-motion/manifest.json.
 
 Usage: python3 code/build_library_page.py
 Open it through the server so stars save to disk:
-  python3 code/serve.py   ->   http://127.0.0.1:8792/2-library.html
+  python3 code/serve.py   ->   http://127.0.0.1:8792/3-library.html
 Without the server the page still works and keeps picks in the browser only.
 """
 import html, json
@@ -11,14 +11,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "library" / "prompt-motion" / "manifest.json"
-OUT = ROOT / "outputs" / "2-library.html"
+OUT = ROOT / "outputs" / "3-library.html"
+STATE = ROOT / "library" / "prompt-motion" / "state.json"
 POSTERS = "../library/prompt-motion/posters"  # resolves to /library/... when served, and on disk from outputs/
 E = html.escape
 
 MARK = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5-.5-5.6-4.9-10-10.5-10.5C7.1 11.5 11.5 7.1 12 1.5z" fill="#c96442"/></svg>'
 STAR = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg>'
 PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>'
-STEPS = [("1-before.html", "Before"), ("2-library.html", "Library"), ("3-cut.html", "Cut"), ("4-after.html", "After"), ("5-post.html", "Post")]
+STEPS = [("1-cut.html", "Cut"), ("2-before.html", "Before"), ("3-library.html", "Library"), ("4-after.html", "After"),
+         ("5-animations.html", "Animations"), ("6-sound.html", "Sound"), ("7-post.html", "Post")]
+# Why each item was starred for the demo short (Agent Reach: a free GitHub repo that lets Claude read Reddit and X)
+WHY = {
+    "sab8a-364a5a": "A talking-head edit with graphics over the face: the shape of this short.",
+    "palashbagchi11-0a4b6b": "One big money line on a plain ground: the \"never pay\" hook.",
+    "hqmank-7c61f1": "An agent tool launch in bold type: the GitHub repo beat.",
+    "anthonyriera-9b1b2a": "A Reddit tool launch: the Reddit posts Claude reads.",
+    "charlesmendez-73b6e4": "A statement with one coloured word: the \"nobody wants\" beat.",
+}
 
 # Copied from cold-email-agent/code/shell.py (cream paper, ink, terracotta, serif headings), trimmed to what this page uses.
 CSS = r"""
@@ -121,6 +131,11 @@ details.card summary { cursor: pointer; font-family: var(--serif); font-size: 22
 .models { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--cream); font-size: 14px; font-weight: 500; }
 .chip .n { font-weight: 400; color: var(--muted-soft); font-size: 13px; }
+.picks { margin-bottom: 24px; } .picks h2 { margin: 0 0 14px; font-family: var(--serif); font-weight: 500; font-size: 26px; }
+.picks ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.picks li { display: flex; gap: 14px; align-items: center; }
+.picks img { width: 128px; height: 72px; object-fit: cover; border-radius: 10px; flex: none; background: var(--ink); }
+.picks b { display: block; font-weight: 600; font-size: 15px; } .picks span { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; }
 @media (max-width: 860px) { .search { min-width: 0; width: 100%; } .seg { width: 100%; } .seg button { flex: 1; justify-content: center; padding: 0 8px; } .count { text-align: left; } }
 """
 
@@ -256,11 +271,25 @@ def source_dropdown(items: list) -> str:
 <div class="models">{chips}</div></details>"""
 
 
+def starred_card(items: list) -> str:
+    try:
+        picks = [k for k, v in json.loads(STATE.read_text())["items"].items() if v == "favourite"]
+    except (OSError, ValueError, KeyError):
+        picks = []
+    by_id = {it["id"]: it for it in items}
+    rows = "".join(f'<li><img src="{POSTERS}/{E(i)}.webp" alt="" width="160" height="90"><div><b>{E(by_id[i].get("name", i))}</b>'
+                   f'<span>{E(WHY.get(i, ""))}</span></div></li>' for i in picks if i in by_id)
+    if not rows:
+        return ""
+    return f"""<section class="card picks"><h2>Starred for this short</h2><ul>{rows}</ul>
+<p class="small">The edit in step 4 takes its look from these. Star or remove any item below to change the picks.</p></section>"""
+
+
 def build(items: list) -> str:
-    nav = "".join(f'<a class="tab" href="{href}"{" aria-current=page" if href == "2-library.html" else ""}><span class="tab-n">{i}</span>{label}</a>'
+    nav = "".join(f'<a class="tab" href="{href}"{" aria-current=page" if href == "3-library.html" else ""}><span class="tab-n">{i}</span>{label}</a>'
                   for i, (href, label) in enumerate(STEPS, 1))
     total = len(items)
-    head = f"""<div class="view-head"><div><div class="kicker">Step 2 · Library</div>
+    head = f"""<div class="view-head"><div><div class="kicker">Step 3 · Library</div>
 <h1>Your motion <span class="hl">library</span></h1>
 <p>Downloaded all {total} motion graphics from Prompt Motion, each with the prompt behind it.</p>
 <p>Star the ones you like. The edit only uses your starred ones.</p></div>
@@ -271,7 +300,7 @@ def build(items: list) -> str:
 <button type="button" data-filter="favourite" aria-pressed="false">Starred <span class="n" data-count="favourite">0</span></button>
 <button type="button" data-filter="removed" aria-pressed="false">Removed <span class="n" data-count="removed">0</span></button></div>
 <input id="search" class="search" type="search" placeholder="Search names, creators, prompts" aria-label="Search"></div>
-<div id="note" class="note" role="status">Not connected to the library server, so picks are saved in this browser only. Run <code>python3 code/serve.py</code> and open http://127.0.0.1:8792/2-library.html to save them for the edit.</div>
+<div id="note" class="note" role="status">Not connected to the library server, so picks are saved in this browser only. Run <code>python3 code/serve.py</code> and open http://127.0.0.1:8792/3-library.html to save them for the edit.</div>
 <div id="grid" class="grid">{"".join(card(it) for it in items)}</div>
 <div id="empty" class="empty"></div></section>"""
     return f"""<!doctype html>
@@ -287,7 +316,7 @@ def build(items: list) -> str:
   <a class="brand" href="0-start-here.html" style="color:inherit;text-decoration:none">{MARK}<div><div class="brand-name">Free Video Editing</div><div class="brand-sub">Motion graphics from Prompt Motion</div></div></a>
   <nav class="tabs" aria-label="Steps">{nav}</nav>
 </header>
-<main class="view">{head}{main}{source_dropdown(items)}</main>
+<main class="view">{head}{starred_card(items)}{main}{source_dropdown(items)}</main>
 <script>{SCRIPT}</script>
 </body>
 </html>

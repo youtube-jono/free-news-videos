@@ -1,0 +1,76 @@
+{
+ "model": "gemini-3.8-flash",
+ "clip_seconds": 3.0,
+ "joins": [
+  {
+   "join": 1,
+   "cut_time": 5.45,
+   "raw_out": 10.4833,
+   "raw_in": 38.5833,
+   "before": "thanks to this freaking hub repo.",
+   "after": "it's called AgentReach, and it gives",
+   "first": {
+    "verdict": "clean",
+    "side": "none",
+    "time": null,
+    "note": "natural pause between sentences with no audible glitch"
+   },
+   "status": "clean"
+  },
+  {
+   "join": 2,
+   "cut_time": 13.2,
+   "raw_out": 46.3333,
+   "raw_in": 72.4,
+   "before": "to pay for tools like Apify.",
+   "after": "why this matters is that most",
+   "first": {
+    "verdict": "clean",
+    "side": "none",
+    "time": 1.5,
+    "note": "natural pause and breath between sentences"
+   },
+   "status": "clean"
+  },
+  {
+   "join": 3,
+   "cut_time": 17.8,
+   "raw_out": 77.0,
+   "raw_in": 79.3333,
+   "before": "nobody wants because they just guess.",
+   "after": "but now, Cloud can read what",
+   "first": {
+    "verdict": "clean",
+    "side": "none",
+    "time": 1.5,
+    "note": "smooth transition between sentences"
+   },
+   "status": "clean"
+  },
+  {
+   "join": 4,
+   "cut_time": 23.572,
+   "raw_out": 85.105,
+   "raw_in": 115.7667,
+   "before": "being brutally honest on these platforms.",
+   "after": "Come and reach and I'll send",
+   "first": {
+    "verdict": "clipped word",
+    "side": "before",
+    "time": 1.45,
+    "note": "platforms is cut off mid-word before the edit"
+   },
+   "status": "fixed",
+   "second": {
+    "verdict": "clean",
+    "side": "none",
+    "time": null,
+    "note": "Natural pause and speech transition between sentences with no audible defects."
+   }
+  }
+ ],
+ "clean": 3,
+ "fixed": 1,
+ "flagged": 0,
+ "cost_usd": 0.02101
+}

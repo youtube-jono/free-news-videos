@@ -1,0 +1,80 @@
+<template>
+  <!-- s09: 'gives Claude a built-in scraper to read sites': Claude and Agent Reach tiles snap together (6.82-7.4), the Built-in scraper tool card (7.93), reddit/x/youtube read (8.46) -->
+  <style>
+    #s09 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s09 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s09 .bg { position: absolute; inset: 0; }
+    #s09 svg { display: block; flex: none; }
+    #s09 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s09 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s09 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s09 .bg { background: var(--cl-page); }
+    #s09 .tile { position: absolute; top: 330px; width: 260px; height: 260px; border-radius: 60px; display: flex; align-items: center; justify-content: center; box-shadow: 0 26px 60px rgba(60,40,20,0.16); }
+    #s09 .tc { left: 170px; background: #fff; }
+    #s09 .tc img { width: 160px; height: 160px; }
+    #s09 .ta { left: 650px; background: linear-gradient(135deg, #1f6feb, #8957e5); color: #fff; }
+    #s09 .ta svg { width: 160px; height: 160px; }
+    #s09 .lbl { position: absolute; top: 620px; width: 360px; text-align: center; font: 700 42px/1 "Inter"; color: var(--cl-ink); }
+    #s09 .plus { position: absolute; left: 500px; top: 420px; width: 80px; height: 80px; border-radius: 50%; background: var(--cl-send); color: #fff; display: flex; align-items: center; justify-content: center; font: 700 60px/1 "Inter"; }
+    #s09 .win { position: absolute; left: 60px; top: 230px; width: 960px; height: 690px; border-radius: 32px; background: #fff; box-shadow: 0 26px 60px rgba(60,40,20,0.14); padding: 36px 40px; }
+    #s09 .tool { display: flex; align-items: center; gap: 22px; height: 116px; padding: 0 30px; border-radius: 22px; background: var(--cl-bubble); border: 2px solid var(--cl-line); font: 700 42px/1 "Inter"; color: var(--cl-ink); }
+    #s09 .tool i { width: 70px; height: 70px; border-radius: 18px; background: linear-gradient(135deg, #1f6feb, #8957e5); color: #fff; display: flex; align-items: center; justify-content: center; }
+    #s09 .tool i svg { width: 44px; height: 44px; }
+    #s09 .tool small { font: 500 34px/1 "Inter"; color: var(--cl-grey); margin-left: auto; }
+    #s09 .site { display: flex; align-items: center; gap: 24px; height: 128px; margin-top: 18px; padding: 0 30px; border-bottom: 2px solid var(--cl-line); font: 600 44px/1 "Inter"; color: var(--cl-ink); }
+    #s09 .site img { width: 60px; height: 60px; }
+    #s09 .site .st { margin-left: auto; display: flex; align-items: center; gap: 12px; font: 700 36px/1 "Inter"; color: var(--success); }
+    #s09 .site .st b { width: 52px; height: 52px; border-radius: 50%; background: var(--success); color: #fff; display: flex; align-items: center; justify-content: center; }
+    #s09 .site .st svg { width: 30px; height: 30px; }
+    #s09 .top2 { position: absolute; left: 0; right: 0; top: 70px; display: flex; justify-content: center; align-items: center; gap: 26px; font: 700 44px/1 "Inter"; color: var(--cl-ink); }
+    #s09 .top2 img { width: 84px; height: 84px; }
+    #s09 .top2 i { width: 84px; height: 84px; border-radius: 22px; background: linear-gradient(135deg, #1f6feb, #8957e5); color: #fff; display: flex; align-items: center; justify-content: center; font-style: normal; }
+    #s09 .top2 i svg { width: 54px; height: 54px; }
+
+  </style>
+  <div id="s09" data-composition-id="s09" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="pair">
+        <div class="tile tc"><img src="assets/logos/claude.svg" alt=""></div>
+        <div class="tile ta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+        <div class="lbl" style="left:120px">Claude</div>
+        <div class="lbl" style="left:600px">Agent Reach</div>
+        <div class="plus">+</div>
+      </div>
+      <div class="top2"><img src="assets/logos/claude.svg" alt="">Claude <span style="color:#c6613f">+</span> <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></i>Agent Reach</div>
+      <div class="win">
+        <div class="tool"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></i>Built-in scraper<small>Agent Reach</small></div>
+        <div class="site"><img src="assets/logos/reddit.svg" alt="">reddit.com<span class="st"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>Read</span></div>
+        <div class="site"><img src="assets/logos/x.svg" alt="">x.com<span class="st"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>Read</span></div>
+        <div class="site"><img src="assets/logos/youtube.svg" alt="">youtube.com<span class="st"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>Read</span></div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s09 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".tc", { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 0);
+      tl.fromTo(id + ".ta", { x: 140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 0.11);
+      tl.fromTo(id + ".lbl", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out", stagger: 0.06 }, 0.127);
+      tl.fromTo(id + ".plus", { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(1.4)" }, 0.204);
+      tl.to(id + ".tc", { x: 60, duration: 0.22, ease: "power3.in" }, 0.453);
+      tl.to(id + ".ta", { x: -60, duration: 0.22, ease: "power3.in" }, 0.453);
+      tl.to(id + ".plus", { scale: 1.25, duration: 0.12, ease: "power2.out" }, 0.727);
+      tl.to(id + ".pair", { y: -200, scale: 0.5, opacity: 0, duration: 0.2, ease: "power3.in", transformOrigin: "50% 20%" }, 1.094);
+      tl.fromTo(id + ".top2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 1.566);
+      tl.fromTo(id + ".win", { y: 700 }, { y: 0, duration: 0.33, ease: "power3.out" }, 1.518);
+      tl.set(id + ".tool", { opacity: 0, y: 30 }, 0);
+      tl.to(id + ".tool", { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 1.795);
+      tl.set(id + ".site", { opacity: 0, x: 40 }, 0);
+      tl.set(id + ".st", { opacity: 0, scale: 0.6 }, 0);
+      tl.to(id + ".site", { opacity: 1, x: 0, duration: 0.18, ease: "power3.out", stagger: 0.12 }, 2.094);
+      tl.to(id + ".st", { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(1.4)", stagger: 0.14 }, 2.351);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,62 @@
+<template>
+  <!-- s07: 'thanks to this free GitHub repo': github.com/Panniantong/Agent-Reach rebuilt (real description, stars, topics, MIT); marker on 'zero API fees' + Free pill on 'free' (4.17) -->
+  <style>
+    #s07 { position: absolute; inset: 0; font-family: "Inter", var(--font-ui); color: var(--ink); --cl-page: #faf9f5; --cl-bubble: #f0eee6; --cl-ink: #1f1e1d; --cl-grey: #6b6a63; --cl-line: #e6e3d9; --cl-orange: #d97757; --cl-send: #c6613f; }
+    #s07 .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    #s07 .bg { position: absolute; inset: 0; }
+    #s07 svg { display: block; flex: none; }
+    #s07 .av { flex: none; border-radius: 50%; overflow: hidden; background: #ddd; }
+    #s07 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s07 .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0; padding: 0 6px; margin: 0 -6px; border-radius: 6px; color: inherit; }
+
+    #s07 .bg { background: #0d1117; }
+    #s07 .bar { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: #010409; border-bottom: 2px solid #30363d; display: flex; align-items: center; gap: 24px; padding: 0 50px; }
+    #s07 .bar img { width: 64px; height: 64px; filter: invert(1); }
+    #s07 .path { font: 400 40px/1 "Inter"; color: #e6edf3; }
+    #s07 .path b { font-weight: 700; }
+    #s07 .pub { height: 44px; padding: 0 18px; border: 2px solid #30363d; border-radius: 22px; display: flex; align-items: center; font: 600 30px/1 "Inter"; color: #8d96a0; }
+
+    #s07 .acts { position: absolute; left: 50px; top: 160px; display: flex; gap: 20px; }
+    #s07 .btn { height: 72px; padding: 0 26px; border: 2px solid #30363d; border-radius: 14px; background: #212830; display: flex; align-items: center; gap: 14px; font: 600 34px/1 "Inter"; color: #e6edf3; }
+    #s07 .btn svg { width: 34px; height: 34px; color: #8d96a0; }
+    #s07 .btn em { font-style: normal; padding: 4px 14px; border-radius: 18px; background: #30363d; font-size: 30px; }
+    #s07 .free { height: 72px; padding: 0 30px; border-radius: 36px; background: #238636; color: #fff; display: flex; align-items: center; gap: 12px; font: 800 36px/1 "Inter"; }
+    #s07 .free svg { width: 32px; height: 32px; }
+    #s07 .about { position: absolute; left: 50px; top: 280px; width: 980px; height: 620px; border: 2px solid #30363d; border-radius: 24px; padding: 40px 44px; }
+    #s07 .about h4 { font: 700 38px/1 "Inter"; color: #e6edf3; }
+    #s07 .about p { margin-top: 26px; font: 400 44px/1.32 "Inter"; color: #e6edf3; white-space: nowrap; }
+    #s07 .about .mk { color: #e6edf3; }
+    #s07 .tags { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
+    #s07 .tags span { height: 52px; padding: 0 22px; border-radius: 26px; background: #121d2f; color: #4493f8; display: flex; align-items: center; font: 600 30px/1 "Inter"; }
+    #s07 .lic { margin-top: 30px; font: 500 34px/1 "Inter"; color: #8d96a0; }
+
+  </style>
+  <div id="s07" data-composition-id="s07" data-width="1080" data-height="960">
+    <div class="bg"></div>
+    <div class="cam">
+      <div class="bar"><img src="assets/logos/github.svg" alt=""><span class="path">Panniantong / <b>Agent-Reach</b></span><span class="pub">Public</span></div>
+      <div class="acts"><div class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Star <em>114k</em></div><div class="btn">Fork <em>10.3k</em></div><div class="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free</div></div>
+      <div class="about">
+        <h4>About</h4>
+        <p>Give your AI agent eyes to see the<br>entire internet. Read &amp; search Twitter,<br>Reddit, YouTube, GitHub&hellip; one CLI,<br><span class="mk mk1">zero API fees.</span></p>
+        <div class="tags"><span>claude-code</span><span>reddit-scraper</span><span>twitter-scraper</span><span>free-api</span></div>
+        <div class="lic">MIT license</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var id = "#s07 ";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(id + ".cam", { scale: 1.08, y: 20 }, { scale: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
+      tl.set(id + ".free", { scale: 0, opacity: 0 }, 0);
+      tl.to(id + ".free", { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.4)" }, 0.789);
+      tl.to(id + ".mk1", { backgroundSize: "100% 100%", duration: 0.3, ease: "power2.inOut" }, 0.716);
+      tl.to(id + ".mk1", { color: "#111", duration: 0.12 }, 0.771);
+      tl.to(id + ".cam", { scale: 1.04, duration: 1.0, ease: "sine.inOut", transformOrigin: "50% 60%" }, 0.798);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07"] = tl;
+    })();
+  </script>
+</template>

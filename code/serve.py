@@ -3,8 +3,8 @@
 
   python3 code/serve.py [port]     # default 8792
 
-Only listens on 127.0.0.1. Open http://127.0.0.1:8792/2-library.html
-  /                -> outputs/   (2-library.html, shots, renders)
+Only listens on 127.0.0.1. Open http://127.0.0.1:8792/3-library.html
+  /                -> outputs/   (3-library.html, shots, renders)
   /library/...     -> library/   (prompt-motion manifest and posters)
   GET  /api/state  -> library/prompt-motion/state.json
   POST /api/state  {"id": "<manifest id>", "status": "favourite"|"normal"|"removed"}
@@ -107,7 +107,7 @@ class Handler(SimpleHTTPRequestHandler):
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_PORT
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"Library: http://127.0.0.1:{port}/2-library.html", flush=True)
+    print(f"Library: http://127.0.0.1:{port}/3-library.html", flush=True)
     server.serve_forever()
 
 

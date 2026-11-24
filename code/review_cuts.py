@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Have Gemini listen to every join in the cut and judge it.
 
-usage: .venv/bin/python code/review_cuts.py [projects/raw-cut]
+usage: .venv/bin/python code/review_cuts.py [projects/chain]
 
 For each join in cut.mp4: export 3 s of sound around it (1.5 s each side) and
 ask Gemini Flash: clean, clipped word, double word, or audible jump? A join
@@ -130,15 +130,21 @@ def nudge(kept: list, j: int, verdict: dict, work: Path, air: float) -> bool:
     edge.pos = min(range(len(edge.cands)), key=lambda i: abs(edge.cands[i] - t))
     clipped = verdict["verdict"] == "clipped word"
     later = (kind == "end") == clipped                # clipped opens up, double closes in
-    if not edge.move(later) or abs(edge.time - t) < 0.01:
-        return False
+    inside = [w for w in words["words"] if a <= (w["start"] + w["end"]) / 2 < b]
+    # never move an edge into a kept word: an end stays after the last word, a start before the first
+    safe = (lambda x: x >= inside[-1]["end"] + 0.03) if kind == "end" else (lambda x: x <= inside[0]["start"] - 0.03)
+    while True:
+        if not edge.move(later) or abs(edge.time - t) < 0.01:
+            return False
+        if not inside or safe(edge.time):
+            break
     kept[k] = {**kept[k], kind: round(edge.time, 4)}
     kept[k]["length"] = round(kept[k]["end"] - kept[k]["start"], 2)
     return True
 
 
 def main() -> None:
-    project = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "projects" / "raw-cut").resolve()
+    project = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "projects" / "chain").resolve()
     cuts_path = project / "cuts.json"
     cuts = json.loads(cuts_path.read_text())
     work = project / ".work"
