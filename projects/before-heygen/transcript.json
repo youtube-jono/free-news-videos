@@ -1,0 +1,812 @@
+[
+ {
+  "text": "One",
+  "start": 0.09,
+  "end": 0.18,
+  "id": "w0"
+ },
+ {
+  "text": "of",
+  "start": 0.18,
+  "end": 0.3,
+  "id": "w1"
+ },
+ {
+  "text": "these",
+  "start": 0.3,
+  "end": 0.61,
+  "id": "w2"
+ },
+ {
+  "text": "is",
+  "start": 0.61,
+  "end": 0.72,
+  "id": "w3"
+ },
+ {
+  "text": "a",
+  "start": 0.72,
+  "end": 0.79,
+  "id": "w4"
+ },
+ {
+  "text": "real",
+  "start": 0.79,
+  "end": 1.04,
+  "id": "w5"
+ },
+ {
+  "text": "person,",
+  "start": 1.04,
+  "end": 1.7,
+  "id": "w6"
+ },
+ {
+  "text": "HeyGen's",
+  "start": 1.7,
+  "end": 2.45,
+  "id": "w7"
+ },
+ {
+  "text": "new",
+  "start": 2.45,
+  "end": 2.6,
+  "id": "w8"
+ },
+ {
+  "text": "Avatar",
+  "start": 2.66,
+  "end": 3.09,
+  "id": "w9"
+ },
+ {
+  "text": "6",
+  "start": 3.09,
+  "end": 3.2,
+  "id": "w10"
+ },
+ {
+  "text": "is",
+  "start": 3.32,
+  "end": 3.48,
+  "id": "w11"
+ },
+ {
+  "text": "the",
+  "start": 3.48,
+  "end": 3.73,
+  "id": "w12"
+ },
+ {
+  "text": "other.",
+  "start": 3.73,
+  "end": 4.16,
+  "id": "w13"
+ },
+ {
+  "text": "It",
+  "start": 4.25,
+  "end": 4.29,
+  "id": "w14"
+ },
+ {
+  "text": "just",
+  "start": 4.29,
+  "end": 4.55,
+  "id": "w15"
+ },
+ {
+  "text": "dropped",
+  "start": 4.55,
+  "end": 5,
+  "id": "w16"
+ },
+ {
+  "text": "this",
+  "start": 5,
+  "end": 5.26,
+  "id": "w17"
+ },
+ {
+  "text": "week",
+  "start": 5.26,
+  "end": 5.52,
+  "id": "w18"
+ },
+ {
+  "text": "and",
+  "start": 5.52,
+  "end": 5.53,
+  "id": "w19"
+ },
+ {
+  "text": "AI",
+  "start": 5.77,
+  "end": 5.84,
+  "id": "w20"
+ },
+ {
+  "text": "avatars",
+  "start": 5.84,
+  "end": 6.29,
+  "id": "w21"
+ },
+ {
+  "text": "are",
+  "start": 6.29,
+  "end": 6.39,
+  "id": "w22"
+ },
+ {
+  "text": "now",
+  "start": 6.48,
+  "end": 6.7,
+  "id": "w23"
+ },
+ {
+  "text": "barely",
+  "start": 6.73,
+  "end": 7.28,
+  "id": "w24"
+ },
+ {
+  "text": "distinguishable",
+  "start": 7.28,
+  "end": 8.07,
+  "id": "w25"
+ },
+ {
+  "text": "from",
+  "start": 8.07,
+  "end": 8.32,
+  "id": "w26"
+ },
+ {
+  "text": "real",
+  "start": 8.32,
+  "end": 8.55,
+  "id": "w27"
+ },
+ {
+  "text": "people.",
+  "start": 8.57,
+  "end": 8.96,
+  "id": "w28"
+ },
+ {
+  "text": "So",
+  "start": 9.05,
+  "end": 9.07,
+  "id": "w29"
+ },
+ {
+  "text": "check",
+  "start": 9.07,
+  "end": 9.34,
+  "id": "w30"
+ },
+ {
+  "text": "this",
+  "start": 9.34,
+  "end": 9.55,
+  "id": "w31"
+ },
+ {
+  "text": "out,",
+  "start": 9.55,
+  "end": 9.83,
+  "id": "w32"
+ },
+ {
+  "text": "the",
+  "start": 9.84,
+  "end": 10.03,
+  "id": "w33"
+ },
+ {
+  "text": "gestures",
+  "start": 10.03,
+  "end": 10.33,
+  "id": "w34"
+ },
+ {
+  "text": "now",
+  "start": 10.6,
+  "end": 10.72,
+  "id": "w35"
+ },
+ {
+  "text": "follow",
+  "start": 10.76,
+  "end": 11.11,
+  "id": "w36"
+ },
+ {
+  "text": "your",
+  "start": 11.11,
+  "end": 11.36,
+  "id": "w37"
+ },
+ {
+  "text": "script",
+  "start": 11.36,
+  "end": 11.75,
+  "id": "w38"
+ },
+ {
+  "text": "so",
+  "start": 11.78,
+  "end": 11.8,
+  "id": "w39"
+ },
+ {
+  "text": "when",
+  "start": 11.9,
+  "end": 12,
+  "id": "w40"
+ },
+ {
+  "text": "you",
+  "start": 12,
+  "end": 12.16,
+  "id": "w41"
+ },
+ {
+  "text": "say",
+  "start": 12.16,
+  "end": 12.29,
+  "id": "w42"
+ },
+ {
+  "text": "something",
+  "start": 12.39,
+  "end": 12.56,
+  "id": "w43"
+ },
+ {
+  "text": "like",
+  "start": 12.56,
+  "end": 12.79,
+  "id": "w44"
+ },
+ {
+  "text": "over",
+  "start": 12.79,
+  "end": 12.96,
+  "id": "w45"
+ },
+ {
+  "text": "here",
+  "start": 12.96,
+  "end": 13.2,
+  "id": "w46"
+ },
+ {
+  "text": "the",
+  "start": 13.29,
+  "end": 13.35,
+  "id": "w47"
+ },
+ {
+  "text": "avatar",
+  "start": 13.35,
+  "end": 13.66,
+  "id": "w48"
+ },
+ {
+  "text": "points",
+  "start": 13.66,
+  "end": 13.97,
+  "id": "w49"
+ },
+ {
+  "text": "the",
+  "start": 13.97,
+  "end": 14.07,
+  "id": "w50"
+ },
+ {
+  "text": "right",
+  "start": 14.13,
+  "end": 14.34,
+  "id": "w51"
+ },
+ {
+  "text": "direction.",
+  "start": 14.39,
+  "end": 15.04,
+  "id": "w52"
+ },
+ {
+  "text": "Even",
+  "start": 15.04,
+  "end": 15.29,
+  "id": "w53"
+ },
+ {
+  "text": "body",
+  "start": 15.29,
+  "end": 15.54,
+  "id": "w54"
+ },
+ {
+  "text": "language",
+  "start": 15.54,
+  "end": 16.03,
+  "id": "w55"
+ },
+ {
+  "text": "and",
+  "start": 16.14,
+  "end": 16.21,
+  "id": "w56"
+ },
+ {
+  "text": "vocal",
+  "start": 16.21,
+  "end": 16.4,
+  "id": "w57"
+ },
+ {
+  "text": "tonality",
+  "start": 16.52,
+  "end": 17.03,
+  "id": "w58"
+ },
+ {
+  "text": "which",
+  "start": 17.03,
+  "end": 17.23,
+  "id": "w59"
+ },
+ {
+  "text": "were",
+  "start": 17.31,
+  "end": 17.44,
+  "id": "w60"
+ },
+ {
+  "text": "the",
+  "start": 17.53,
+  "end": 17.63,
+  "id": "w61"
+ },
+ {
+  "text": "two",
+  "start": 17.63,
+  "end": 17.82,
+  "id": "w62"
+ },
+ {
+  "text": "last",
+  "start": 17.82,
+  "end": 18.07,
+  "id": "w63"
+ },
+ {
+  "text": "frontiers",
+  "start": 18.07,
+  "end": 18.64,
+  "id": "w64"
+ },
+ {
+  "text": "that",
+  "start": 18.64,
+  "end": 18.81,
+  "id": "w65"
+ },
+ {
+  "text": "made",
+  "start": 19.05,
+  "end": 19.14,
+  "id": "w66"
+ },
+ {
+  "text": "avatars",
+  "start": 19.14,
+  "end": 19.59,
+  "id": "w67"
+ },
+ {
+  "text": "clearly",
+  "start": 19.59,
+  "end": 20.03,
+  "id": "w68"
+ },
+ {
+  "text": "bad",
+  "start": 20.03,
+  "end": 20.22,
+  "id": "w69"
+ },
+ {
+  "text": "are",
+  "start": 20.38,
+  "end": 20.42,
+  "id": "w70"
+ },
+ {
+  "text": "now",
+  "start": 20.42,
+  "end": 20.56,
+  "id": "w71"
+ },
+ {
+  "text": "getting",
+  "start": 20.62,
+  "end": 21.06,
+  "id": "w72"
+ },
+ {
+  "text": "scary",
+  "start": 21.06,
+  "end": 21.38,
+  "id": "w73"
+ },
+ {
+  "text": "good.",
+  "start": 21.38,
+  "end": 21.92,
+  "id": "w74"
+ },
+ {
+  "text": "In",
+  "start": 22.01,
+  "end": 22.07,
+  "id": "w75"
+ },
+ {
+  "text": "HeyGen's",
+  "start": 22.07,
+  "end": 22.66,
+  "id": "w76"
+ },
+ {
+  "text": "own",
+  "start": 22.66,
+  "end": 22.79,
+  "id": "w77"
+ },
+ {
+  "text": "blind",
+  "start": 22.91,
+  "end": 23.27,
+  "id": "w78"
+ },
+ {
+  "text": "test,",
+  "start": 23.27,
+  "end": 23.76,
+  "id": "w79"
+ },
+ {
+  "text": "viewers",
+  "start": 23.76,
+  "end": 24.35,
+  "id": "w80"
+ },
+ {
+  "text": "picked",
+  "start": 24.35,
+  "end": 24.76,
+  "id": "w81"
+ },
+ {
+  "text": "avatars",
+  "start": 24.86,
+  "end": 25.42,
+  "id": "w82"
+ },
+ {
+  "text": "as",
+  "start": 25.43,
+  "end": 25.59,
+  "id": "w83"
+ },
+ {
+  "text": "the",
+  "start": 25.59,
+  "end": 25.84,
+  "id": "w84"
+ },
+ {
+  "text": "real",
+  "start": 25.84,
+  "end": 26.17,
+  "id": "w85"
+ },
+ {
+  "text": "person",
+  "start": 26.26,
+  "end": 26.7,
+  "id": "w86"
+ },
+ {
+  "text": "42%",
+  "start": 26.81,
+  "end": 27.43,
+  "id": "w87"
+ },
+ {
+  "text": "of",
+  "start": 27.44,
+  "end": 27.68,
+  "id": "w88"
+ },
+ {
+  "text": "the",
+  "start": 27.7,
+  "end": 28.09,
+  "id": "w89"
+ },
+ {
+  "text": "time,",
+  "start": 28.09,
+  "end": 28.64,
+  "id": "w90"
+ },
+ {
+  "text": "so",
+  "start": 28.73,
+  "end": 28.74,
+  "id": "w91"
+ },
+ {
+  "text": "at",
+  "start": 28.74,
+  "end": 28.84,
+  "id": "w92"
+ },
+ {
+  "text": "this",
+  "start": 28.84,
+  "end": 29.05,
+  "id": "w93"
+ },
+ {
+  "text": "point",
+  "start": 29.05,
+  "end": 29.32,
+  "id": "w94"
+ },
+ {
+  "text": "in",
+  "start": 29.32,
+  "end": 29.42,
+  "id": "w95"
+ },
+ {
+  "text": "time",
+  "start": 29.42,
+  "end": 29.58,
+  "id": "w96"
+ },
+ {
+  "text": "it's",
+  "start": 29.63,
+  "end": 29.78,
+  "id": "w97"
+ },
+ {
+  "text": "basically",
+  "start": 29.83,
+  "end": 30.32,
+  "id": "w98"
+ },
+ {
+  "text": "a",
+  "start": 30.32,
+  "end": 30.37,
+  "id": "w99"
+ },
+ {
+  "text": "coin",
+  "start": 30.37,
+  "end": 30.58,
+  "id": "w100"
+ },
+ {
+  "text": "flip.",
+  "start": 30.58,
+  "end": 31.04,
+  "id": "w101"
+ },
+ {
+  "text": "You",
+  "start": 31.04,
+  "end": 31.18,
+  "id": "w102"
+ },
+ {
+  "text": "can",
+  "start": 31.21,
+  "end": 31.34,
+  "id": "w103"
+ },
+ {
+  "text": "even",
+  "start": 31.34,
+  "end": 31.48,
+  "id": "w104"
+ },
+ {
+  "text": "try",
+  "start": 31.58,
+  "end": 31.69,
+  "id": "w105"
+ },
+ {
+  "text": "this",
+  "start": 31.69,
+  "end": 31.84,
+  "id": "w106"
+ },
+ {
+  "text": "for",
+  "start": 31.91,
+  "end": 32.08,
+  "id": "w107"
+ },
+ {
+  "text": "free",
+  "start": 32.08,
+  "end": 32.47,
+  "id": "w108"
+ },
+ {
+  "text": "in",
+  "start": 32.57,
+  "end": 32.6,
+  "id": "w109"
+ },
+ {
+  "text": "HeyGen",
+  "start": 32.6,
+  "end": 32.97,
+  "id": "w110"
+ },
+ {
+  "text": "and",
+  "start": 32.97,
+  "end": 33.16,
+  "id": "w111"
+ },
+ {
+  "text": "you",
+  "start": 33.16,
+  "end": 33.35,
+  "id": "w112"
+ },
+ {
+  "text": "can",
+  "start": 33.35,
+  "end": 33.54,
+  "id": "w113"
+ },
+ {
+  "text": "remove",
+  "start": 33.54,
+  "end": 33.85,
+  "id": "w114"
+ },
+ {
+  "text": "the",
+  "start": 34.09,
+  "end": 34.1,
+  "id": "w115"
+ },
+ {
+  "text": "watermark",
+  "start": 34.12,
+  "end": 34.67,
+  "id": "w116"
+ },
+ {
+  "text": "on",
+  "start": 34.67,
+  "end": 34.71,
+  "id": "w117"
+ },
+ {
+  "text": "a",
+  "start": 34.8,
+  "end": 34.85,
+  "id": "w118"
+ },
+ {
+  "text": "paid",
+  "start": 34.85,
+  "end": 35.09,
+  "id": "w119"
+ },
+ {
+  "text": "plan.",
+  "start": 35.14,
+  "end": 35.6,
+  "id": "w120"
+ },
+ {
+  "text": "Comment",
+  "start": 35.7,
+  "end": 35.91,
+  "id": "w121"
+ },
+ {
+  "text": "avatar",
+  "start": 35.91,
+  "end": 36.16,
+  "id": "w122"
+ },
+ {
+  "text": "and",
+  "start": 36.16,
+  "end": 36.3,
+  "id": "w123"
+ },
+ {
+  "text": "I'll",
+  "start": 36.3,
+  "end": 36.47,
+  "id": "w124"
+ },
+ {
+  "text": "send",
+  "start": 36.47,
+  "end": 36.64,
+  "id": "w125"
+ },
+ {
+  "text": "you",
+  "start": 36.64,
+  "end": 36.76,
+  "id": "w126"
+ },
+ {
+  "text": "over",
+  "start": 36.79,
+  "end": 36.94,
+  "id": "w127"
+ },
+ {
+  "text": "the",
+  "start": 36.94,
+  "end": 36.97,
+  "id": "w128"
+ },
+ {
+  "text": "link",
+  "start": 37.21,
+  "end": 37.24,
+  "id": "w129"
+ },
+ {
+  "text": "to",
+  "start": 37.24,
+  "end": 37.33,
+  "id": "w130"
+ },
+ {
+  "text": "get",
+  "start": 37.33,
+  "end": 37.46,
+  "id": "w131"
+ },
+ {
+  "text": "started",
+  "start": 37.46,
+  "end": 37.77,
+  "id": "w132"
+ },
+ {
+  "text": "for",
+  "start": 37.77,
+  "end": 37.83,
+  "id": "w133"
+ },
+ {
+  "text": "free.",
+  "start": 37.92,
+  "end": 38.16,
+  "id": "w134"
+ }
+]

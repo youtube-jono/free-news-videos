@@ -49,7 +49,7 @@ STAGES = [
     ("The after", "Edit my short with the motion graphics I starred", "4-after.html", "Same footage, with the library."),
     ("Animations", "Add animations on the key words: a circle, a hover and a highlight", "5-animations.html", "Three effects that point at the key word."),
     ("Sound + music", "Add sound effects on every graphic and a Suno music track under the edit", "6-sound.html", "Whooshes, pops and one music track."),
-    ("Post it", "Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Blotato", "5-post.html", "Captions per platform, your go first."),
+    ("Post it", "Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Postiz", "5-post.html", "Captions per platform, your go first."),
 ]
 
 
@@ -69,23 +69,23 @@ def start_here():
 
 
 def before():
-    body = """<div class="vs"><div class="card"><div class="lab bad">The before</div><div class="phone"><video src="media/before-9x16.mp4" controls playsinline preload="metadata"></video></div></div>
+    body = """<div class="vs"><div class="card"><div class="lab bad">The before</div><div class="phone"><video src="media/before-heygen-9x16.mp4" controls playsinline preload="metadata"></video></div></div>
 <div class="card"><h2>What one plain prompt gives you</h2><p class="muted">Your face, white captions, a title. It works, but nobody stops scrolling for it.</p>
 <p class="muted">This is the baseline. Every step after this makes it better.</p>
-<p class="small">HyperFrames 0.9.72 · rendered on this Mac in 38 seconds · $0</p></div></div>"""
+<p class="small">HyperFrames 0.9.72 · rendered on this Mac · $0</p></div></div>"""
     return page("The before", "Step 1 · Install + the before", 'The <span class="hl">before</span>',
-                "Installed HyperFrames and turned your short into a captioned video with one plain prompt.",
+                "Installed HyperFrames and turned your HeyGen Avatar 6 short into a captioned video with one plain prompt.",
                 "This is the AI slop version we're about to fix.", body)
 
 
 def after():
-    body = """<div class="vs"><div class="card"><div class="lab bad">Before</div><div class="phone"><video src="media/before-9x16.mp4" controls playsinline preload="metadata"></video></div></div>
-<div class="card"><div class="lab good">After</div><div class="phone"><video src="media/after-9x16.mp4" controls playsinline preload="metadata"></video></div></div></div>
+    body = """<div class="vs"><div class="card"><div class="lab bad">Before</div><div class="phone"><video src="media/before-heygen-9x16.mp4" controls playsinline preload="metadata"></video></div></div>
+<div class="card"><div class="lab good">After</div><div class="phone"><video src="media/after-heygen-9x16.mp4" controls playsinline preload="metadata"></video></div></div></div>
 <details class="card" style="margin-top:24px"><summary>What changed</summary><ul>
-<li>Every line has a graphic that shows what you're saying: a 3D ring of real examples, a tier board, the repo card.</li>
+<li>Every line has a graphic that shows what you're saying: the real HeyGen research page, the avatar side by side, the key words marked.</li>
 <li>Prompt Motion style: one moving thing at a time, a marker on the key word.</li>
 <li>Captions in your style, every cut covered, a comment call to action at the end.</li>
-<li>Same footage and the same free tools. Made with HyperFrames on 14 Nov.</li></ul></details>"""
+<li>Same footage and the same free tools. Made with HyperFrames on 24 Nov.</li></ul></details>"""
     return page("Before vs after", "Step 4 · The after", 'Same footage, <span class="hl">after</span>',
                 "Edited your short with the motion graphics you starred from the library.",
                 "Play both. Same face, same words, same $0.", body)
@@ -104,10 +104,10 @@ def post():
     body = f"""<div class="grid-2">{cards or '<div class="card">No captions yet.</div>'}</div>
 <details class="card" style="margin-top:24px"><summary>How it posts</summary><ul>
 <li>One caption per platform, written for how each one works.</li>
-<li>Blotato schedules all four at 11am Toronto, each with its own render.</li>
+<li>Postiz (open source, free when you self-host it) schedules all four at 11am, each with its own render.</li>
 <li>Nothing goes out until you say go. This short already went live on 14 Nov.</li></ul></details>"""
     return page("Post plan", "Step 7 · Post it", 'Post it <span class="hl">everywhere</span>',
-                "Wrote a caption for TikTok, Instagram, X and YouTube Shorts and lined up the schedule in Blotato.",
+                "Wrote a caption for TikTok, Instagram, X and YouTube Shorts and lined up the schedule in Postiz.",
                 "One prompt, four platforms. You press go.", body)
 
 

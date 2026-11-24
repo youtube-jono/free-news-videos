@@ -10,7 +10,7 @@ Turn a raw talking-head take into a finished, edited, posted short for $0, with 
 | 2 | Download every motion graphic from prompt-motion.com into a library I can star and remove | `outputs/2-library.html` via `python3 code/serve.py`; stars in `library/prompt-motion/state.json` |
 | 3 | Cut this raw recording with WhisperX, have Gemini review every cut, then open it in Premiere | `outputs/3-cut.html`, `outputs/media/cut-premiere.xml`: `.venv/bin/python code/cut_raw.py`, then `code/review_cuts.py`, then `code/build_cut_page.py` |
 | 4 | Edit my short with the motion graphics I starred | `outputs/4-after.html`, `outputs/media/after-9x16.mp4` |
-| 5 | Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Blotato | `outputs/5-post.html` (captions per platform) |
+| 5 | Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Postiz | `outputs/5-post.html` (captions per platform) |
 | opt | AI avatar reads the same script (HeyGen, paid) | `.claude/skills/avatar/` - only after the person says yes to the cost |
 
 `outputs/0-start-here.html` lists every step. `python3 code/pages.py` rebuilds pages 0, 1, 4, 5 (post), 5-animations and 6-sound. Prompts 5 and 6 (animations, sound + music) build from `projects/animations/build.py` (`--sound` writes `projects/sound/`); `code/sound_strip.py` draws the step 6 track strip.
