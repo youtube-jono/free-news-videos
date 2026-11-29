@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs"
+MUSIC = ROOT / "projects" / "chain" / "music"
 CSS = (ROOT / "code" / "kit.css").read_text()
 E = html.escape
 EXTRA = """
@@ -28,6 +29,7 @@ details.card[open] summary{margin-bottom:14px}
 .stills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .stills figure{margin:0}.stills img{width:100%;border-radius:12px;display:block;border:1px solid var(--line)}
 .stills figcaption{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:8px;text-align:center}
+.vs>.card,.grid-3>.card{margin-top:0}
 .vs.wide{grid-template-columns:400px 1fr}
 .strip{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:860px){.vs,.vs.wide{grid-template-columns:1fr}.steps li{grid-template-columns:36px 1fr}}
@@ -52,7 +54,7 @@ STEPS = [
      "http://127.0.0.1:8792/3-library.html", "240 motion graphics. Star the keepers."),
     ("The after", "Edit my short with the motion graphics I starred", "4-after.html", "Graphics on every line, nothing moving yet."),
     ("Animations", "Add animations on the key words: a circle, a hover and a highlight", "5-animations.html", "The moves that point at the key word."),
-    ("Sound + music", "Add sound effects on every graphic and a Suno music track under the edit", "6-sound.html", "A sound on every graphic, music underneath."),
+    ("Sound + music", "Write Suno prompts for this short, then add sound effects on every graphic and my Suno track under the edit", "6-sound.html", "Three Suno prompts, then a sound on every graphic and the track under it."),
     ("Post it", "Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Postiz", "7-post.html", "One caption per platform, 11am, your go first."),
 ]
 
@@ -124,13 +126,24 @@ def animations():
 
 def sound():
     body = pair("chain-5-animated.mp4", "Step 5 · animated", "chain-6-sound.mp4", "Step 6 · with sound")
-    body += '<div class="card" style="margin-top:24px"><p class="muted" style="margin:0">Music here is from the library. On camera, Suno makes the track (free plan can\'t be monetized).</p></div>'
+    prompts = json.loads((MUSIC / "suno-prompts.json").read_text())
+    tracks = [p for p in MUSIC.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a")]
+    cards = "".join(f'<div class="card"><h2>{E(p["name"])}</h2><p class="muted">{E(p["why"])}</p><div class="post">{E(p["style"])}</div>'
+                    f'<p><button class="btn" data-copy="{E(p["style"])}">Copy prompt</button></p></div>' for p in prompts)
+    now = ("The music in this mix is your Suno track." if tracks else
+           "The music in this mix is a library track until your Suno track is in the folder.")
+    body = f"""<div class="card"><h2>Make the track in Suno</h2><ol>
+<li>Open <a href="https://suno.com/create">suno.com/create</a>. Turn Instrumental on.</li>
+<li>Paste one prompt into Styles. Create.</li>
+<li>Download it into <span class="var">projects/chain/music/</span>. Claude puts it under the edit.</li></ol>
+<p class="muted" style="margin:0">{now} Suno's free plan can't be monetized and limits downloads. Pro adds commercial rights and 20 downloads a month.</p></div>
+<div class="grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin:24px 0">{cards}</div>""" + body
     body += details("What's in the mix", [
         "34 effects, one on each graphic and move: whooshes, pops, a pen on the circle, a marker on each highlight, a slam on each stamp.",
         "A quiet music bed about 19 dB under your voice, fading out at the end.",
         "Same frames as step 5: only the sound is new. Whole mix at -14 LUFS, the level TikTok and YouTube play at."])
     return page("Sound and music", "Step 6 · Sound + music", 'Every graphic gets a <span class="hl">sound</span>',
-                "Added a sound on the first frame of every graphic and a quiet music bed under the voice.",
+                "Wrote three Suno prompts, then put a sound on every graphic and the track under the voice.",
                 "Sound makes each move land, and music keeps people watching.", body)
 
 
@@ -149,7 +162,7 @@ def post():
 <video src="media/chain-6-sound.mp4#t=1" controls playsinline preload="auto"></video></div></div>
 <div class="grid-2">{cards}</div></div>"""
     body += details("How it posts", [
-        "Postiz schedules all four for 11am, one caption each. Nothing is posted: you press go.",
+        "I schedule mine with Blotato. Postiz does the same job: connect your accounts once, then schedule all four.",
         "Postiz is free when you self-host it (open source, AGPL) and $29 a month hosted.",
         f"Every claim in the captions is from the repo ({REPO})."])
     return page("Post plan", "Step 7 · Post it", 'Post it <span class="hl">everywhere</span>',

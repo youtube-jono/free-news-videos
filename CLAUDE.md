@@ -14,7 +14,7 @@ cut and builds on the previous step's output, so the video gets better step by s
 | 3 | Download every motion graphic from prompt-motion.com into a library I can star and remove | `outputs/3-library.html` via `python3 code/serve.py` (http://127.0.0.1:8792/3-library.html); stars in `library/prompt-motion/state.json` |
 | 4 | Edit my short with the motion graphics I starred | `outputs/4-after.html`, `media/chain-4-after.mp4`: `build.py after`, `build.py render after` |
 | 5 | Add animations on the key words: a circle, a hover and a highlight | `outputs/5-animations.html`, `media/chain-5-animated.mp4`: `build.py animated`, `build.py render animated` |
-| 6 | Add sound effects on every graphic and a Suno music track under the edit | `outputs/6-sound.html`, `media/chain-6-sound.mp4`: `build.py sound` (mixed onto the step 5 render) |
+| 6 | Write Suno prompts for this short, then add sound effects on every graphic and my Suno track under the edit | `outputs/6-sound.html`, `media/chain-6-sound.mp4`: `build.py sound` (mixed onto the step 5 render). Write the Suno prompts first (3, instrumental, for this short's mood, in `projects/chain/music/suno-prompts.json`), rebuild the page, then stop: the person makes the track in Suno and drops the file in `projects/chain/music/`. `build.py sound` uses it. No file there: the library bed, and the page says so |
 | 7 | Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Postiz | `outputs/7-post.html` (captions per platform, 11am, nothing posted) |
 
 `python3 code/pages.py` rebuilds pages 0, 2, 4, 5, 6 and 7. `outputs/0-start-here.html` lists every step.

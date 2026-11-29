@@ -17,7 +17,7 @@ Open this folder in Claude Code and type these seven prompts, in order:
 3. `Download every motion graphic from prompt-motion.com into a library I can star and remove` - then run `python3 code/serve.py` and star your favourites.
 4. `Edit my short with the motion graphics I starred` - graphics on every line, nothing moving yet.
 5. `Add animations on the key words: a circle, a hover and a highlight` - the moves land on their words.
-6. `Add sound effects on every graphic and a Suno music track under the edit` - a sound on every graphic, music underneath.
+6. `Write Suno prompts for this short, then add sound effects on every graphic and my Suno track under the edit` - copy a prompt from `outputs/6-sound.html` into Suno (Instrumental on), drop the track in `projects/chain/music/`, and it goes under the edit. Suno's free plan can't be monetized and limits downloads; Pro covers both.
 7. `Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Postiz` - nothing posts without your go.
 
 Open `outputs/0-start-here.html` to see every step and what it made.

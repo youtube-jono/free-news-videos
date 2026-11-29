@@ -186,6 +186,13 @@ def step_render(which: str):
 
 # ---------- step 6 ----------
 MUSIC_UNDER_DB = 19.0   # the bed sits this far under the voice (brief: 18-20 dB)
+MUSIC_DIR = HERE / "music"   # drop the Suno track here; the newest one is used
+
+
+def own_track():
+    """The person's own track (Suno), or None for the library bed."""
+    files = [p for p in MUSIC_DIR.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a")]
+    return max(files, key=lambda p: p.stat().st_mtime) if files else None
 
 
 def lufs(path: Path, extra=()) -> float:
@@ -205,8 +212,12 @@ def step_sound():
     inputs, chains, labels = ["-i", str(src)], [], []
     for n, c in enumerate(cues, 1):
         path = assets / c["src"].replace("assets/", "", 1)
-        inputs += ["-i", str(path)]
-        if "music" in c["src"]:
+        music = "music" in c["src"]
+        track = own_track() if music else None
+        if track:
+            path, c = track, {**c, "media_start": 0.0}
+        inputs += [*(["-stream_loop", "-1"] if music else []), "-i", str(path)]
+        if music:
             bed = lufs(path)
             gain = f"volume={voice - MUSIC_UNDER_DB - bed:.2f}dB"
             dur = total
