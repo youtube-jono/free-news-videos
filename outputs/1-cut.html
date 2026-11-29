@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Raw take cut</title><style>:root {
+<title>Step 1 · The cut</title><style>:root {
   --cream: #f5f4ed; --cream-2: #efede4; --paper: #faf9f5; --ink: #141413;
   --accent: #c96442; --accent-dark: #b05538; --accent-soft: #f6e6dc; --accent-line: #ecc9b8;
   --muted: #5e5d59; --muted-soft: #87867f; --soft: #e8e6dc; --line: #e8e6dc; --ring: #d1cfc5;
@@ -129,18 +129,10 @@ details.card[open] summary{margin-bottom:14px}
 .vs.wide{grid-template-columns:400px 1fr}
 .strip{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:860px){.vs,.vs.wide{grid-template-columns:1fr}.steps li{grid-template-columns:36px 1fr}}
-
-.view-head p{max-width:980px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.duo video{aspect-ratio:16/9;object-fit:cover}
-.wave{margin-top:28px}
-.wave img{width:100%;display:block;border-radius:12px;background:var(--cream);border:1px solid var(--line)}
-@media(max-width:860px){.duo,</style></head><body><main class="wrap">
-<div class="view-head" style="display:block"><div class="kicker">Step 1 · Install + cut</div><h1>Cut, checked, in <span class="hl">Premiere</span></h1></div>
-<div class="card">
-<div class="duo">
-<div><div class="lab bad">Raw take · 2:03</div><video src="media/chain-raw.mp4" controls playsinline preload="auto"></video></div>
-<div><div class="lab good">Claude's cut · 0:25</div><video src="media/chain-1-cut.mp4" controls playsinline preload="auto"></video></div>
+</style></head><body><main class="wrap">
+<div class="view-head" style="display:block"><div class="kicker">Step 1 · The cut</div><h1>My best <span class="hl">takes</span></h1></div>
+<div class="vs">
+<div class="card"><div class="lab bad">Before</div><div><video src="media/chain-raw.mp4#t=1" controls playsinline preload="auto"></video></div></div>
+<div class="card"><div class="lab good">After</div><div><video src="media/1-cut.mp4#t=1" controls playsinline preload="auto"></video></div></div>
 </div>
-<div class="wave"><img src="media/chain-waveform.png" alt="Sound wave of the raw take with the removed parts shaded"></div></div>
-</main><script>document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const l=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent=l,1400)}));</script></body></html>
+</main></body></html>

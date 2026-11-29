@@ -12,7 +12,7 @@ One short gets better step by step: every step is built from the one before, on 
 ## Use it
 Open this folder in Claude Code and type these seven prompts, in order:
 
-1. `Install HyperFrames, cut this to my best takes with WhisperX, check every cut with Gemini and save it for Premiere` - WhisperX times every word, Claude cuts the retakes, Gemini listens to every join, and the cut opens in Premiere as an XML sequence.
+1. `Install HyperFrames, cut this to my best takes with WhisperX, check every cut with Gemini and save it for Premiere` - WhisperX times every word, Claude cuts the retakes, Gemini listens to every join, and the cut is saved as an XML sequence you import into Premiere.
 2. `Turn the cut into a vertical 9:16 short with white captions, three words at a time` - the plain "before".
 3. `Download every motion graphic from prompt-motion.com so I can star the ones I love and build a library I can reuse` - then run `python3 code/serve.py` and star your favourites.
 4. `Add a graphic in the style of my starred ones above my face, on every line I say` - graphics on every line, nothing moving yet.

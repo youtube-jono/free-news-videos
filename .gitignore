@@ -26,3 +26,4 @@ projects/chain/sound-cues.json
 # The person's own Suno tracks
 projects/chain/music/*.mp3
 projects/chain/music/*.m4a
+.backup-hand-built/
