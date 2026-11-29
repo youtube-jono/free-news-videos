@@ -1,0 +1,28 @@
+# Free video editing with Claude Code
+
+`raw.mp4` is my raw recording. Each prompt I type builds on the result of the one before.
+
+## Where results go
+- Videos: `outputs/media/1-cut.mp4`, `2-before.mp4`, `4-after.mp4`, `5-animated.mp4`, `6-sound.mp4`.
+- Pages: `outputs/1-cut.html`, `2-before.html`, `3-library.html`, `4-after.html`, `5-animations.html`, `6-sound.html`.
+- Every page is a copy of `template/page.html`: a short title and the before and after videos. Nothing else on the page.
+- The library page is a copy of `template/library.html`, served by `code/serve.py`. It reads
+  `library/prompt-motion/manifest.json` (a list of `{id, name, author, model, prompt, video}`) and saves stars to `library/prompt-motion/state.json`.
+
+## The look
+- Vertical videos are 1080x1920. My face fills the frame until graphics are added.
+- With graphics: the graphic fills the top half, my face fills the bottom half, captions sit on the line between them.
+- Graphics come from my starred items only: copy their style, never their content. Show the real thing I am talking about (its real page, real prices, real numbers).
+- One graphic per sentence. Each appears on the word it belongs to. Nothing covers my face.
+- Captions: white, bold, three words at a time, at the size you can read on a phone.
+- Circle = a red ring drawn around it. Lift = it grows and gets a shadow while the rest fades. Highlight = a yellow marker swipe behind the words.
+- A step changes only what its prompt asks for. Keep everything the last step made.
+
+## Rules
+- Cutting: keep the last good take of every line, cut retakes, false starts and pauses over 0.35 s. Time words with WhisperX in a local `.venv`.
+- Gemini check: send 3 seconds around every join (`GEMINI_API_KEY`), fix what it flags, listen again.
+- Premiere: write `outputs/media/1-cut-premiere.xml` (FCP7 XML) with each kept piece as a clip on the raw file.
+- Render with HyperFrames on this computer, one render at a time. Every video is -14 LUFS.
+- Music: Suno prompts go in `outputs/suno-prompts.html` and the chat. My track is the newest file in `music/`. It plays about 19 dB under my voice. No file there yet: add the sound effects, then ask me for it.
+- Look at frames of every video before you say it is done: captions readable, nothing cut off, face not covered, each graphic on its word.
+- Free tools only. Nothing gets posted without my go.

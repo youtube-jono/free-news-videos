@@ -12,12 +12,12 @@ One short gets better step by step: every step is built from the one before, on 
 ## Use it
 Open this folder in Claude Code and type these seven prompts, in order:
 
-1. `Install HyperFrames, then cut this raw recording with WhisperX, have Gemini review every cut, and open it in Premiere` - WhisperX times every word, Claude cuts the retakes, Gemini listens to every join, and the cut opens in Premiere as an XML sequence.
-2. `Turn the cut into a video with captions` - the plain "before".
+1. `Install HyperFrames, cut this to my best takes with WhisperX, check every cut with Gemini and open it in Premiere` - WhisperX times every word, Claude cuts the retakes, Gemini listens to every join, and the cut opens in Premiere as an XML sequence.
+2. `Turn the cut into a vertical 9:16 short with white captions, three words at a time` - the plain "before".
 3. `Download every motion graphic from prompt-motion.com so I can star the ones I love and build a library I can reuse` - then run `python3 code/serve.py` and star your favourites.
-4. `Edit my short with the motion graphics I starred` - graphics on every line, nothing moving yet.
-5. `Add animations on the key words: a circle, a hover and a highlight` - the moves land on their words.
-6. `Write Suno prompts for this short, then add sound effects on every graphic and my Suno track under the edit` - copy a prompt from `outputs/6-sound.html` into Suno (Instrumental on), drop the track in `projects/chain/music/`, and it goes under the edit. Suno's free plan can't be monetized and limits downloads; Pro covers both.
+4. `Add a graphic in the style of my starred ones above my face, on every line I say` - graphics on every line, nothing moving yet.
+5. `Circle the Apify prices, lift the No market need row and highlight the honest Reddit lines, each on the word I say` - the moves land on their words.
+6. `Write 3 Suno prompts for this short, then add a sound effect on every graphic and my Suno track quietly under my voice` - copy a prompt from `outputs/6-sound.html` into Suno (Instrumental on), drop the track in `projects/chain/music/`, and it goes under the edit. Suno's free plan can't be monetized and limits downloads; Pro covers both.
 7. `Write the captions and schedule this short to TikTok, Instagram, X and YouTube Shorts with Postiz` - nothing posts without your go.
 
 Open `outputs/0-start-here.html` to see every step and what it made.

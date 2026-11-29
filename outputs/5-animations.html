@@ -108,7 +108,7 @@ mark.fill { background: var(--accent-soft); color: var(--ink); border-radius: 4p
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 80px}
 video{width:100%;border-radius:14px;background:#000;display:block}
-.phone{max-width:340px;margin:0 auto}
+.phone{max-width:380px;margin:0 auto}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .lab{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
 .lab.bad{color:#b3261e}.lab.good{color:var(--good)}
@@ -125,11 +125,11 @@ details.card[open] summary{margin-bottom:14px}
 .stills figure{margin:0}.stills img{width:100%;border-radius:12px;display:block;border:1px solid var(--line)}
 .stills figcaption{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:8px;text-align:center}
 .vs>.card,.grid-3>.card{margin-top:0}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .vs.wide{grid-template-columns:400px 1fr}
 .strip{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:860px){.vs,.vs.wide{grid-template-columns:1fr}.steps li{grid-template-columns:36px 1fr}}
 </style></head><body><main class="wrap">
-<div class="view-head" style="display:block"><div class="kicker">Step 5 · Animations</div><h1>Point at the <span class="hl">key word</span></h1>
-<p>Added a circle, a hover and a highlight, each landing on its key word.<br>Movement on the word tells the eye where to look.</p></div>
-<div class="vs"><div class="card"><div class="lab bad">Step 4 · after</div><div class="phone"><video src="media/chain-4-after.mp4#t=1" controls playsinline preload="auto"></video></div></div><div class="card"><div class="lab good">Step 5 · animated</div><div class="phone"><video src="media/chain-5-animated.mp4#t=1" controls playsinline preload="auto"></video></div></div></div><details class="card" style="margin-top:24px"><summary>The moves, each on its word</summary><ul><li>Circle: red rings land round Apify's paid plans on "pay", then a strike through them on "Apify".</li><li>Hover: the "No market need" row lifts out of the chart on "nobody wants" while the rest dims.</li><li>Highlight: yellow markers on "zero API fees", "No market need", "actually saying" and the honest posts.</li><li>Plus the stamps (BLOCKED, JUST GUESSING), glides between layouts and punchier captions.</li></ul></details>
+<div class="view-head" style="display:block"><div class="kicker">Step 5 · Animations</div><h1>Point at the <span class="hl">key word</span></h1></div>
+<div class="vs"><div class="card"><div class="lab bad">Before</div><div class="phone"><video src="media/chain-4-after.mp4#t=1" controls playsinline preload="auto"></video></div></div><div class="card"><div class="lab good">After</div><div class="phone"><video src="media/chain-5-animated.mp4#t=1" controls playsinline preload="auto"></video></div></div></div>
 </main><script>document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const l=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent=l,1400)}));</script></body></html>

@@ -108,7 +108,7 @@ mark.fill { background: var(--accent-soft); color: var(--ink); border-radius: 4p
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 80px}
 video{width:100%;border-radius:14px;background:#000;display:block}
-.phone{max-width:340px;margin:0 auto}
+.phone{max-width:380px;margin:0 auto}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .lab{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
 .lab.bad{color:#b3261e}.lab.good{color:var(--good)}
@@ -125,11 +125,11 @@ details.card[open] summary{margin-bottom:14px}
 .stills figure{margin:0}.stills img{width:100%;border-radius:12px;display:block;border:1px solid var(--line)}
 .stills figcaption{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:8px;text-align:center}
 .vs>.card,.grid-3>.card{margin-top:0}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .vs.wide{grid-template-columns:400px 1fr}
 .strip{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:860px){.vs,.vs.wide{grid-template-columns:1fr}.steps li{grid-template-columns:36px 1fr}}
 </style></head><body><main class="wrap">
-<div class="view-head" style="display:block"><div class="kicker">Step 2 · The before</div><h1>The plain <span class="hl">before</span></h1>
-<p>Turned the cut into a 9:16 video with captions, from one plain prompt.<br>This is the generic version the next steps fix.</p></div>
-<div class="vs"><div class="card"><div class="lab bad">Step 1 · the cut</div><video src="media/chain-1-cut.mp4#t=1" controls playsinline preload="auto"></video></div><div class="card"><div class="lab good">Step 2 · the before</div><div class="phone"><video src="media/chain-2-before.mp4#t=1" controls playsinline preload="auto"></video></div></div></div><details class="card" style="margin-top:24px"><summary>What one plain prompt gives you</summary><ul><li>The cut from step 1, cropped to 9:16, white captions three words at a time, a plain title.</li><li>It works, but nobody stops scrolling for it. Every step after this makes it better.</li><li>HyperFrames 0.9.72, rendered on this Mac, $0.</li></ul></details>
+<div class="view-head" style="display:block"><div class="kicker">Step 2 · The before</div><h1>The plain <span class="hl">before</span></h1></div>
+<div class="vs"><div class="card"><div class="lab bad">Cut</div><video src="media/chain-1-cut.mp4#t=1" controls playsinline preload="auto"></video></div><div class="card"><div class="lab good">Before</div><div class="phone"><video src="media/chain-2-before.mp4#t=1" controls playsinline preload="auto"></video></div></div></div>
 </main><script>document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const l=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent=l,1400)}));</script></body></html>

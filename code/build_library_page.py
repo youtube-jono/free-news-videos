@@ -20,7 +20,7 @@ MARK = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path
 STAR = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg>'
 PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>'
 STEPS = [("1-cut.html", "Cut"), ("2-before.html", "Before"), ("3-library.html", "Library"), ("4-after.html", "After"),
-         ("5-animations.html", "Animations"), ("6-sound.html", "Sound"), ("7-post.html", "Post")]
+         ("5-animations.html", "Animations"), ("6-sound.html", "Sound")]
 # Why each item was starred for the demo short (Agent Reach: a free GitHub repo that lets Claude read Reddit and X)
 WHY = {
     "sab8a-364a5a": "A talking-head edit with graphics over the face: the shape of this short.",

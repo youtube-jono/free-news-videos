@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Post plan</title><style>:root {
+<title>Before vs after</title><style>:root {
   --cream: #f5f4ed; --cream-2: #efede4; --paper: #faf9f5; --ink: #141413;
   --accent: #c96442; --accent-dark: #b05538; --accent-soft: #f6e6dc; --accent-line: #ecc9b8;
   --muted: #5e5d59; --muted-soft: #87867f; --soft: #e8e6dc; --line: #e8e6dc; --ring: #d1cfc5;
@@ -108,7 +108,7 @@ mark.fill { background: var(--accent-soft); color: var(--ink); border-radius: 4p
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 80px}
 video{width:100%;border-radius:14px;background:#000;display:block}
-.phone{max-width:340px;margin:0 auto}
+.phone{max-width:380px;margin:0 auto}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .lab{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
 .lab.bad{color:#b3261e}.lab.good{color:var(--good)}
@@ -125,45 +125,15 @@ details.card[open] summary{margin-bottom:14px}
 .stills figure{margin:0}.stills img{width:100%;border-radius:12px;display:block;border:1px solid var(--line)}
 .stills figcaption{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:8px;text-align:center}
 .vs>.card,.grid-3>.card{margin-top:0}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .vs.wide{grid-template-columns:400px 1fr}
 .strip{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:860px){.vs,.vs.wide{grid-template-columns:1fr}.steps li{grid-template-columns:36px 1fr}}
 </style></head><body><main class="wrap">
-<div class="view-head" style="display:block"><div class="kicker">Step 7 · Post it</div><h1>Post it <span class="hl">everywhere</span></h1>
-<p>Wrote a caption for TikTok, Instagram, X and YouTube Shorts and lined them up for 11am in Postiz.<br>One prompt, four platforms. You press go.</p></div>
-<div class="vs wide"><div class="card"><div class="lab good">The final short</div><div class="phone">
-<video src="media/chain-6-sound.mp4#t=1" controls playsinline preload="auto"></video></div></div>
-<div class="grid-2"><div class="card"><h2>TikTok <small>11:00 am</small></h2><div class="post">You never have to pay for X, LinkedIn or Reddit scraping again.
-
-Agent Reach is a free GitHub repo that lets Claude read the sites that usually block bots. Use it to hear what your customers say when they&#x27;re being brutally honest.
-
-Comment &quot;REACH&quot; and I&#x27;ll send you the GitHub link.</div><p><button class="btn" data-copy="You never have to pay for X, LinkedIn or Reddit scraping again.
-
-Agent Reach is a free GitHub repo that lets Claude read the sites that usually block bots. Use it to hear what your customers say when they&#x27;re being brutally honest.
-
-Comment &quot;REACH&quot; and I&#x27;ll send you the GitHub link.">Copy caption</button></p></div><div class="card"><h2>Instagram <small>11:00 am</small></h2><div class="post">Stop paying for scraping tools.
-
-Agent Reach is a free, open-source repo (MIT, 114k stars on GitHub). It gives Claude a built-in scraper for Reddit, X and YouTube, with zero API fees.
-
-Most people build things nobody wants because they guess. Now Claude can read what your customers actually say.
-
-Comment &quot;REACH&quot; and I&#x27;ll DM you the link.</div><p><button class="btn" data-copy="Stop paying for scraping tools.
-
-Agent Reach is a free, open-source repo (MIT, 114k stars on GitHub). It gives Claude a built-in scraper for Reddit, X and YouTube, with zero API fees.
-
-Most people build things nobody wants because they guess. Now Claude can read what your customers actually say.
-
-Comment &quot;REACH&quot; and I&#x27;ll DM you the link.">Copy caption</button></p></div><div class="card"><h2>X <small>11:00 am</small></h2><div class="post">This free GitHub repo lets Claude read Reddit, X and YouTube with zero API fees.
-
-It&#x27;s called Agent Reach (MIT, 114k stars). Point it at your market and read what customers actually complain about.
-
-Reply &quot;REACH&quot; and I&#x27;ll send you the link.</div><p><button class="btn" data-copy="This free GitHub repo lets Claude read Reddit, X and YouTube with zero API fees.
-
-It&#x27;s called Agent Reach (MIT, 114k stars). Point it at your market and read what customers actually complain about.
-
-Reply &quot;REACH&quot; and I&#x27;ll send you the link.">Copy caption</button></p></div><div class="card"><h2>YouTube Shorts <small>11:00 am</small></h2><div class="post">Free GitHub repo: Claude reads Reddit and X for you
-
-Agent Reach gives Claude a built-in scraper for sites that normally block it, so you don&#x27;t pay for tools like Apify. Comment &quot;REACH&quot; and I&#x27;ll send you the GitHub link.</div><p><button class="btn" data-copy="Free GitHub repo: Claude reads Reddit and X for you
-
-Agent Reach gives Claude a built-in scraper for sites that normally block it, so you don&#x27;t pay for tools like Apify. Comment &quot;REACH&quot; and I&#x27;ll send you the GitHub link.">Copy caption</button></p></div></div></div><details class="card" style="margin-top:24px"><summary>How it posts</summary><ul><li>I schedule mine with Blotato. Postiz does the same job: connect your accounts once, then schedule all four.</li><li>Postiz is free when you self-host it (open source, AGPL) and $29 a month hosted.</li><li>Every claim in the captions is from the repo (github.com/Panniantong/Agent-Reach).</li></ul></details>
-</main><script>document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const l=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent=l,1400)}));</script></body></html>
+<!-- Copy this file for every step page. Change the kicker, the h1 and the two videos. Add nothing else. -->
+<div class="view-head" style="display:block"><div class="kicker">Step 2 · The before</div><h1>The plain <span class="hl">before</span></h1></div>
+<div class="vs">
+<div class="card"><div class="lab bad">Before</div><div class="phone"><video src="media/1-cut.mp4#t=1" controls playsinline preload="auto"></video></div></div>
+<div class="card"><div class="lab good">After</div><div class="phone"><video src="media/2-before.mp4#t=1" controls playsinline preload="auto"></video></div></div>
+</div>
+</main></body></html>
