@@ -10,10 +10,11 @@
   `library/prompt-motion/manifest.json` (a list of `{id, name, author, model, prompt, video}`) and saves stars to `library/prompt-motion/state.json`.
 
 ## The look
-- Vertical videos are 1080x1920. My face fills the frame until graphics are added.
-- With graphics: the graphic fills the top half, my face fills the bottom half, captions sit on the line between them.
+- `1-cut.mp4` keeps the shape of `raw.mp4`. It turns vertical when I ask, and stays 1080x1920 from then on. My face fills the frame until graphics are added.
+- With graphics: the graphic fills the top half, my face fills the bottom half, captions sit on the line between them with no band behind them. They may touch my hair, never my face.
 - Graphics come from my starred items only: copy their style, never their content. Show the real thing I am talking about (its real page, real prices, real numbers).
-- One graphic per sentence. Each appears on the word it belongs to. Nothing covers my face.
+- `real/` holds pages I saved: every one of them goes on the line it belongs to, readable on a phone. Capture any other page yourself.
+- One graphic per sentence, filling the whole top half: one big thing, no empty space, never a blank frame at the start of a line. When I name a new thing, the picture moves on to it, at least every 2.5 seconds. Each appears on the word it belongs to. Nothing covers my face.
 - Captions: white, bold, three words at a time, at the size you can read on a phone.
 - Circle = a red ring drawn around it. Lift = it grows and gets a shadow while the rest fades. Highlight = a yellow marker swipe behind the words.
 - A step changes only what its prompt asks for. Keep everything the last step made.
