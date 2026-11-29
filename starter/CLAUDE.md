@@ -26,3 +26,8 @@
 - Music: Suno prompts go in `outputs/suno-prompts.html` and the chat. My track is the newest file in `music/`. It plays about 19 dB under my voice. No file there yet: add the sound effects, then ask me for it.
 - Look at frames of every video before you say it is done: captions readable, nothing cut off, face not covered, each graphic on its word.
 - Free tools only. Nothing gets posted without my go.
+
+## When a step is done
+Write a full report of what you really did, at least 45 lines. A bold heading per part, 3 to 4 short bullets under each, with the real
+numbers: times, counts, file names, what you checked, what you fixed, what is not perfect. File paths relative to this folder.
+Then what it means in one line, what I can do next in one line, and the page to open last.
