@@ -50,7 +50,7 @@ STEPS = [
     ("Install + cut", "Install HyperFrames, then cut this raw recording with WhisperX, have Gemini review every cut, and open it in Premiere",
      "1-cut.html", "A 2-minute raw take becomes a clean cut, every join checked."),
     ("The before", "Turn the cut into a video with captions", "2-before.html", "The plain version one prompt gives you."),
-    ("Library", "Download every motion graphic from prompt-motion.com into a library I can star and remove",
+    ("Library", "Download every motion graphic from prompt-motion.com so I can star the ones I love and build a library I can reuse",
      "http://127.0.0.1:8792/3-library.html", "240 motion graphics. Star the keepers."),
     ("The after", "Edit my short with the motion graphics I starred", "4-after.html", "Graphics on every line, nothing moving yet."),
     ("Animations", "Add animations on the key words: a circle, a hover and a highlight", "5-animations.html", "The moves that point at the key word."),
