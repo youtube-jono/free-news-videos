@@ -112,6 +112,7 @@ def main() -> None:
             server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
         except OSError:
             port += 1
+    print(f"Start here: http://127.0.0.1:{port}/0-start-here.html", flush=True)
     print(f"Library: http://127.0.0.1:{port}/3-library.html", flush=True)
     server.serve_forever()
 

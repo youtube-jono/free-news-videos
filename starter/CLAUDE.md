@@ -6,6 +6,7 @@
 - Videos: `outputs/media/1-cut.mp4`, `2-before.mp4`, `4-after.mp4`, `5-animated.mp4`, `6-sound.mp4`.
 - Pages: `outputs/1-cut.html`, `2-before.html`, `3-library.html`, `4-after.html`, `5-animations.html`, `6-sound.html`.
 - Every page is a copy of `template/page.html`: a short title and the before and after videos. Nothing else on the page.
+- `outputs/0-start-here.html` is the dashboard. It links every page by name and is already finished: never change it.
 - The library page is a copy of `template/library.html`, served by `code/serve.py`. It reads
   `library/prompt-motion/manifest.json` (a list of `{id, name, author, model, prompt, video}`) and saves stars to `library/prompt-motion/state.json`.
 
