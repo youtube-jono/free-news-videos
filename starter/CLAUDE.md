@@ -22,7 +22,7 @@
 
 ## Rules
 - Cutting: keep the last good take of every line, cut retakes, false starts and pauses over 0.35 s. Time words with WhisperX in a local `.venv`.
-- Gemini check: send 3 seconds around every join (`GEMINI_API_KEY`), fix what it flags, listen again.
+- Gemini check: send 3 seconds around every join (`GEMINI_API_KEY`), fix what it flags, listen again. No key: say so, and check each join with WhisperX instead.
 - Premiere: write `outputs/media/1-cut-premiere.xml` (FCP7 XML) with each kept piece as a clip on the raw file.
 - Render with HyperFrames on this computer, one render at a time. Every video is -14 LUFS.
 - Music: Suno prompts go in `outputs/suno-prompts.html` and the chat. My track is the newest file in `music/`. It plays about 19 dB under my voice. No file there yet: add the sound effects, then ask me for it.
@@ -32,4 +32,5 @@
 ## When a step is done
 Write a full report of what you really did, at least 45 lines. A bold heading per part, 3 to 4 short bullets under each, with the real
 numbers: times, counts, file names, what you checked, what you fixed, what is not perfect. File paths relative to this folder.
-Then what it means in one line, what I can do next in one line, and the page to open last.
+Then what it means in one line, what I can do next in one line, and last, two links: the page this step made, and the dashboard
+(`0-start-here.html`). Start `code/serve.py` yourself and give both as the http links it serves.
